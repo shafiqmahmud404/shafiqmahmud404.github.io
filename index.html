@@ -7,7 +7,8 @@
 <meta name="description" content="Shafiq Mahmud, final-year undergraduate in Urban and Regional Planning at CUET, working on GeoAI, remote sensing and machine learning for hazard susceptibility and risk.">
 <meta property="og:title" content="Shafiq Mahmud — GeoAI, Remote Sensing & Hazard Risk">
 <meta property="og:description" content="Machine learning and satellite data for drought, flood and landslide risk in Bangladesh.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230f172a'/%3E%3Cpath d='M12 32h40M32 6c-9 9-9 43 0 52M32 6c9 9 9 43 0 52' stroke='%233ee6c4' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('sm-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,13 +95,13 @@ section{padding:96px 0 0}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 h4.gh{font:600 18px var(--disp);margin:34px 0 14px;display:flex;align-items:baseline;gap:8px}h4.gh span{color:var(--dim);font-weight:500}
 /* about */
-.about{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:center}
 .about .bio{font-size:16.5px;line-height:1.8;color:var(--tx2);margin:0 0 18px}.about .bio b{color:var(--tx)}
 .loc{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;margin-bottom:20px}
 .cur{display:grid;gap:10px;margin:0 0 24px}
 .cur div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--tx2)}
 .cur i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px;background:var(--c,var(--ac))}
-.portrait{position:relative;width:230px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(150deg,#123352,#0b1828);box-shadow:var(--sh2);display:grid;place-items:center;font:700 64px var(--disp);color:#3ee6c4}
+.portrait{position:relative;width:100%;order:-1;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#123352,#0b1828);box-shadow:var(--sh2);display:grid;place-items:center;font:700 64px var(--disp);color:#3ee6c4}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* interests */
 .ic{width:46px;height:46px;color:var(--c,var(--ac));margin-bottom:12px;display:block}
@@ -218,7 +219,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 20px;text-a
 .links{display:none}.menu{display:inline-grid}
 .about,.smap,.out,.feat,.skl{grid-template-columns:1fr}
 .feat .two{grid-template-columns:1fr;gap:0}.feat{padding:18px;gap:20px}
-.portrait{width:170px;margin:auto;order:-1;font-size:44px}
+.portrait{width:min(280px,80%);margin:auto}
 .stats{grid-template-columns:repeat(2,1fr);margin-top:-70px}
 .glab{display:none}
 }
@@ -235,7 +236,7 @@ section{padding-top:70px}.stat b{font-size:28px}.sphere{height:360px}
 <body>
 <div id="prog"></div>
 <header class="topbar"><nav class="pill" aria-label="Main">
-<a class="brand" href="#top">Shafiq<span>.</span></a>
+<a class="brand" href="#top">Shafiq Mahmud<span>.</span></a>
 <ul class="links" id="links">
 <li class="has"><a href="#about">About</a><ul class="sub"><li><a href="#about">About me</a></li><li><a href="#interests">Research interests</a></li><li><a href="#education">Education</a></li></ul></li>
 <li class="has"><a href="#selected">Research</a><ul class="sub"><li><a href="#selected">Selected research</a></li><li><a href="#studymap">Study areas</a></li><li><a href="#research">Publications</a></li></ul></li>
@@ -446,7 +447,7 @@ section{padding-top:70px}.stat b{font-size:28px}.sphere{height:360px}
 <div class="tags" style="margin-top:12px"><span>ArcGIS Pro</span><span>ArcMap</span><span>ERDAS Imagine</span><span>Image classification</span><span>Network analysis</span><span>ModelBuilder</span></div>
 <div class="video"><iframe src="https://www.youtube.com/embed/videoseries?list=UUZbsoRs9lR67wSxeykUe84Q" title="GIS & Remote Sensing tutorials by Shafiq Mahmud" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <a class="pbtn" style="margin-top:16px" href="https://www.youtube.com/@holudhimukalorab" target="_blank" rel="noopener">Watch all tutorials on YouTube ↗</a></div>
-<div class="card" id="photo-work"><figure class="ph"><img src="img/drone-border-road-3.jpg" width="1400" height="933" loading="lazy" alt="Aerial photo of rows of geobags protecting a hillside road cut"><figcaption>Drone photo: geobag slope protection on the Border Road, September 2024.</figcaption></figure><h3>Photography, videography and drone work</h3><p>Photography, videography and drone-based aerial work for YPSA, RIMES and Save the Children in Bangladesh, including landslide documentation and a flood-response documentary.</p></div>
+<div class="card" id="photo-work"><h3>Photography, videography and drone work</h3><p>Photography, videography and drone-based aerial work for YPSA, RIMES and Save the Children in Bangladesh, including landslide documentation and a flood-response documentary.</p></div>
 </div>
 </section>
 
