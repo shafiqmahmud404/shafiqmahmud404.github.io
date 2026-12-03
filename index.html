@@ -5,254 +5,644 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shafiq Mahmud — GeoAI, Remote Sensing & Hazard Risk Research</title>
 <meta name="description" content="Shafiq Mahmud, final-year undergraduate in Urban and Regional Planning at CUET, working on GeoAI, remote sensing and machine learning for hazard susceptibility and risk.">
+<meta property="og:title" content="Shafiq Mahmud — GeoAI, Remote Sensing & Hazard Risk">
+<meta property="og:description" content="Machine learning and satellite data for drought, flood and landslide risk in Bangladesh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230f172a'/%3E%3Cpath d='M12 32h40M32 6c-9 9-9 43 0 52M32 6c9 9 9 43 0 52' stroke='%233ee6c4' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('sm-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e0e1dd;--card:#eff0ed;--tx:#0d1b2a;--mut:#415a77;--ac:#415a77;--ac2:#ccd3da;--bd:#bcc3ca;--onac:#e0e1dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2a;--card:#1b263b;--tx:#e0e1dd;--mut:#93a6bf;--ac:#93a6bf;--ac2:#263650;--bd:#334a66;--onac:#0d1b2a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1b2a;--card:#1b263b;--tx:#e0e1dd;--mut:#93a6bf;--ac:#93a6bf;--ac2:#263650;--bd:#334a66;--onac:#0d1b2a;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+:root{--bg:#f6f7f9;--card:#ffffff;--card2:#fbfcfd;--line:rgba(15,23,42,.08);--line2:rgba(15,23,42,.14);--tx:#0f172a;--tx2:#334155;--mut:#526077;--dim:#8a97ab;--ac:#0f766e;--ac2:#2563eb;--btn:#0f172a;--btntx:#ffffff;--chip:#eef2f6;
+--flood:#2563eb;--slide:#c2410c;--drought:#b7791f;--storm:#7c3aed;--urban:#0f766e;--field:#be123c;--home:#0f172a;
+--sh:0 1px 2px rgba(15,23,42,.04),0 6px 24px rgba(15,23,42,.06);--sh2:0 2px 4px rgba(15,23,42,.05),0 18px 40px rgba(15,23,42,.10);
+--mapsea:#eaf0f6;--mapnb:#f7f9fb;--mapbd:#d9f0ea;--grid:rgba(15,23,42,.045);
+--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;color-scheme:light}
+[data-theme="dark"]{--bg:#070d18;--card:#0e1a2c;--card2:#0b1626;--line:rgba(148,180,220,.12);--line2:rgba(148,180,220,.22);--tx:#e6edf6;--tx2:#c6d2e1;--mut:#97a9c1;--dim:#6b7f9c;--ac:#3ee6c4;--ac2:#5aa9ff;--btn:#3ee6c4;--btntx:#03221c;--chip:#13233a;
+--flood:#5aa9ff;--slide:#f0a35e;--drought:#f2cc4a;--storm:#a98bff;--urban:#3ee6c4;--field:#ff7a90;--home:#e6edf6;
+--sh:0 1px 2px rgba(0,0,0,.2),0 6px 24px rgba(0,0,0,.25);--sh2:0 2px 4px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.4);
+--mapsea:#06121f;--mapnb:#0c1a2b;--mapbd:#12304d;--grid:rgba(148,180,220,.05);color-scheme:dark}
 *{box-sizing:border-box}
-body{overflow-x:clip;margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;overflow-x:clip;color:var(--tx);background:var(--bg);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px}
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--bd)}
-nav .bar{max-width:960px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
-nav b{margin-right:auto;font-size:18px}
+::selection{background:var(--ac);color:var(--btntx)}
+svg.i{width:18px;height:18px;flex:none}
+/* top bar */
+#prog{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ac2),var(--ac));transform-origin:0 0;transform:scaleX(0);z-index:60}
+.topbar{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 14px;pointer-events:none}
+.pill{pointer-events:auto;max-width:1000px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 22px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--line);box-shadow:var(--sh)}
+.brand{font:700 18px var(--disp);color:var(--tx);letter-spacing:-.02em;margin-right:auto}.brand span{color:var(--ac)}.brand:hover{text-decoration:none}
 .links,.sub{list-style:none;margin:0;padding:0}
-.links{display:flex;gap:18px;align-items:center}
-.links a{display:block;color:var(--mut);font-size:14px}
-.has>a::after{content:" ▾";font-size:10px}
-.sub{position:fixed;z-index:30;display:none;min-width:210px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.sub a{padding:6px 10px;border-radius:6px}.sub a:hover{background:var(--ac2);color:var(--tx);text-decoration:none}
+.links{display:flex;gap:4px;align-items:center}
+.links>li{position:relative}
+.links a{display:block;color:var(--mut);font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;transition:color .2s,background .2s;white-space:nowrap}
+.links a:hover{color:var(--tx);background:var(--chip);text-decoration:none}
+.links>li>a.act{color:var(--tx)}.links>li>a.act::after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--ac);margin:2px auto -7px}
+.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:6px;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);display:none;margin-top:6px}
+.sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .links>li:hover>.sub,.links>li:focus-within>.sub{display:block}
-main{max-width:960px;margin:auto;padding:0 20px}
-section{padding:48px 0 8px}
-h2{font-size:26px;margin:0 0 20px;letter-spacing:-.01em}
-h2::after{content:"";display:block;width:42px;height:3px;background:var(--ac);margin-top:8px;border-radius:2px}
-h4{font-size:13px;color:var(--mut);margin:26px 0 10px;text-transform:uppercase;letter-spacing:.07em}
-.hero{padding:64px 0 24px;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
-.av{width:140px;height:140px;border-radius:50%;background:var(--ac);color:var(--onac);display:grid;place-items:center;font-size:46px;font-weight:700;flex:none;position:relative;overflow:hidden}
-.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero h1{font-size:clamp(30px,6vw,46px);margin:0;line-height:1.15}
-.tag{color:var(--ac);font-weight:600;margin:6px 0 12px}
-.hero p{color:var(--mut);max-width:580px;margin:0 0 16px}
-.open{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:3px 12px;margin-bottom:14px}
-.btn{display:inline-block;padding:9px 18px;border-radius:8px;border:1px solid var(--ac);font-weight:600;font-size:14px;margin:0 8px 8px 0}
-.btn.p{background:var(--ac);color:var(--onac)}.btn:hover{text-decoration:none;opacity:.88}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.stats div{flex:1 1 140px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px}
-.stats b{display:block;font-size:26px;color:var(--ac);line-height:1.2}.stats span{font-size:13px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px}
-.card h3{font-size:16px;margin:0 0 6px;line-height:1.4}
+.sub a{border-radius:9px}
+.nr{display:flex;gap:6px;align-items:center}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--tx);display:inline-grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .2s,color .2s;padding:0}
+.ib:hover{transform:translateY(-2px);border-color:var(--ac);color:var(--ac);text-decoration:none}
+.pbtn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btntx);font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--btn);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.pbtn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 22px color-mix(in srgb,var(--btn) 35%,transparent)}
+.gbtn{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--tx);font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--line2);transition:transform .2s,border-color .2s}
+.gbtn:hover{transform:translateY(-2px);border-color:var(--ac);text-decoration:none}
+.menu{display:none}
+.mpanel{pointer-events:auto;display:none;max-width:1000px;margin:8px auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh2);padding:10px;max-height:75vh;overflow:auto}
+.mpanel.on{display:block}.mpanel a{display:block;padding:9px 14px;border-radius:10px;color:var(--tx);font-weight:500}.mpanel a:hover{background:var(--chip);text-decoration:none}.mpanel a.s{padding-left:30px;color:var(--mut);font-weight:400;font-size:14px}
+/* hero */
+.hero{position:relative;padding:150px 20px 0;text-align:center;overflow:hidden}
+#topo{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero>*:not(#topo){position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:9px;font:500 12.5px var(--mono);color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);background:color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:99px;padding:5px 14px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:pul 1.8s infinite}
+@keyframes pul{50%{opacity:.3}}
+.hero h1{font:700 clamp(44px,7.4vw,84px)/1 var(--disp);letter-spacing:-.04em;margin:22px 0 12px}
+.tagl{font:500 clamp(15px,1.8vw,19px) var(--disp);color:var(--mut);margin:0 0 14px}
+.lead{max-width:640px;margin:0 auto 26px;color:var(--tx2);font-size:16.5px}
+.hbtns{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.marq{margin:42px -20px 0;border-block:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);overflow:hidden;padding:13px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq div{display:flex;gap:42px;width:max-content;animation:mq 55s linear infinite;font-size:14px;color:var(--mut);font-weight:500}
+.marq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.gwrap{position:relative;width:min(560px,92vw);aspect-ratio:1;margin:6px auto 0}
+#globe{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.glab{position:absolute;font:500 10.5px/1.5 var(--mono);color:var(--mut);letter-spacing:.08em;pointer-events:none;text-align:left}
+.glab b{color:var(--ac);font-weight:600}.glab.l{left:-8%;top:16%}.glab.r{right:-8%;top:24%;text-align:right}
+.stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;margin:-120px auto 0}
+.stat{background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:20px 12px;box-shadow:var(--sh);transition:transform .3s}
+.stat:hover{transform:translateY(-4px)}
+.stat b{display:block;font:700 34px/1.1 var(--disp)}.stat span{font-size:13.5px;color:var(--mut)}
+/* sections */
+main{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:96px 0 0}
+.sh{text-align:center;margin-bottom:34px}
+.sh .kick{display:block;font:600 11.5px var(--mono);color:var(--ac);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.sh h2{font:700 clamp(30px,4vw,42px)/1.1 var(--disp);letter-spacing:-.03em;margin:0}
+.sh h2::after{content:"";display:block;width:46px;height:3px;border-radius:2px;background:var(--ac);margin:14px auto 0}
+.sh p{color:var(--mut);max-width:640px;margin:14px auto 0;font-size:15.5px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s,border-color .3s}
+.hov:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--ac) 35%,var(--line))}
+.card h3{font:600 17px/1.4 var(--disp);margin:0 0 8px}
 .card p,.card li{margin:0;color:var(--mut);font-size:14.5px}
-.card ul{margin:6px 0 0;padding-left:18px}
-.pill{display:inline-block;background:var(--ac2);color:var(--ac);font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;margin:0 6px 8px 0}
-.item{padding:14px 0;border-bottom:1px solid var(--bd)}.item:last-child{border:0}
-.item h3{font-size:16px;margin:0 0 4px;line-height:1.45}.item h3 a{color:var(--tx)}.item h3 a:hover{color:var(--ac)}
-.item p{margin:0;color:var(--mut);font-size:14.5px}
-.lnk{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:600}
-.skills span{display:inline-block;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:5px 12px;margin:0 8px 8px 0;font-size:14px}
-.award{cursor:pointer;transition:transform .15s,border-color .15s}.award:hover,.award:focus-visible{transform:translateY(-2px);border-color:var(--ac);outline:none}
-.award::after{content:"View details →";display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--ac)}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}.modal.on{display:flex}
-.mbox{background:var(--card);color:var(--tx);border-radius:14px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:24px;position:relative}
-.mbox h3{margin:0 28px 10px 0;font-size:20px;line-height:1.35}.mbox p{color:var(--mut);margin:0 0 12px}
-.mbox img{width:100%;border-radius:10px;margin:0 0 12px;display:block}
-.mx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);cursor:pointer}
-.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ac2);margin-top:16px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cite{margin:0;color:var(--tx);font-size:15px;line-height:1.6}.cite b{font-weight:700}.cite a{color:var(--tx);text-decoration:underline;text-decoration-color:var(--bd);text-underline-offset:3px}.cite a:hover{color:var(--ac)}
-.why{border-left:3px solid var(--ac);padding:2px 0 2px 16px;margin:14px 0 14px;font-size:16.5px;line-height:1.7;color:var(--tx)}
-.card,.stats div{transition:transform .25s,box-shadow .25s,border-color .25s}
-.grid .card:hover,.stats div:hover,main .card:not(#youtube):hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.16);border-color:var(--ac)}
-.btn{transition:transform .2s,opacity .2s}.btn:hover{transform:translateY(-2px)}
-.skills span{transition:transform .2s,border-color .2s}.skills span:hover{transform:translateY(-3px);border-color:var(--ac)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-.full{width:100vw;margin-left:calc(50% - 50vw)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pill2{display:inline-block;background:var(--chip);color:var(--tx2);font:500 11.5px var(--mono);padding:3px 10px;border-radius:99px;margin:0 6px 10px 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+h4.gh{font:600 18px var(--disp);margin:34px 0 14px;display:flex;align-items:baseline;gap:8px}h4.gh span{color:var(--dim);font-weight:500}
+/* about */
+.about{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+.about .bio{font-size:16.5px;line-height:1.8;color:var(--tx2);margin:0 0 18px}.about .bio b{color:var(--tx)}
+.loc{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;margin-bottom:20px}
+.cur{display:grid;gap:10px;margin:0 0 24px}
+.cur div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--tx2)}
+.cur i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px;background:var(--c,var(--ac))}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#123352,#0b1828);box-shadow:var(--sh2);display:grid;place-items:center;font:700 64px var(--disp);color:#3ee6c4}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* interests */
+.ic{width:46px;height:46px;color:var(--c,var(--ac));margin-bottom:12px;display:block}
+.ic-net path{stroke-dasharray:3 4;animation:dash 1.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-14}}
+.ic-sat .bm{animation:pul 1.8s infinite}
+.ic-wave .w{animation:wav 2.4s linear infinite}.ic-wave .w:nth-child(2){animation-duration:3.2s}.ic-wave .w:nth-child(3){animation-duration:4s}@keyframes wav{to{transform:translateX(32px)}}
+.ic-cyc .sp{transform-origin:32px 32px;animation:spin 5s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}
+/* education */
+.edu{display:grid;gap:14px}
+.erow{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:start}
+.erow .inst{font:600 17px var(--disp);color:var(--tx)}.erow .deg{color:var(--tx2);font-size:15px}.erow .gpa{font:500 13.5px var(--mono);color:var(--ac);margin-top:4px}
+.erow .yr{font:500 12.5px var(--mono);color:var(--mut);background:var(--chip);padding:4px 11px;border-radius:99px;white-space:nowrap}
+.erow .th{grid-column:1/-1;font-size:14px;color:var(--mut);border-top:1px dashed var(--line2);padding-top:10px;margin-top:8px}.erow .th b{color:var(--tx2)}
+/* selected research */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding:26px;margin-bottom:22px}
+.feat.wide{grid-template-columns:1fr}
+.bdg{display:inline-flex;align-items:center;gap:7px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--ac));margin-bottom:8px}
+.bdg::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.feat h3{font:600 20px/1.35 var(--disp);margin:2px 0 12px}.feat h3 a{color:var(--tx)}.feat h3 a:hover{color:var(--c);text-decoration:none}
+.feat p{color:var(--tx2);font-size:15px;line-height:1.7;margin:0 0 14px}
+.feat .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ftabs button{font:500 12.5px Inter,sans-serif;padding:6px 13px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--mut);cursor:pointer;transition:all .2s}
+.ftabs button:hover{color:var(--tx)}.ftabs button[aria-pressed="true"]{color:#fff;border-color:var(--c);background:var(--c)}
+[data-theme="dark"] .ftabs button[aria-pressed="true"]{color:#0b1220}
+.feat figure{margin:0}
+.feat figure img{width:100%;height:auto;display:block;border-radius:12px;background:#fff;cursor:zoom-in;border:1px solid var(--line)}
+.feat:not(.wide) figure img{max-height:660px;object-fit:contain}
+.feat figure img:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.feat figcaption{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.55}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 16px;font-size:14px}
+.facts dt{font:600 11px var(--mono);color:var(--c);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}.facts dd{margin:0;color:var(--tx)}
+.sw{border-top:1px dashed var(--line2);padding-top:14px;margin-top:14px}.sw:first-of-type{border:0;padding-top:0;margin-top:0}
+.sw small{font:600 11px var(--mono);color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.sw .t{display:block;font:600 16px/1.4 var(--disp);color:var(--tx);margin:4px 0 6px}.sw a.t:hover{color:var(--c);text-decoration:none}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}.lnk{display:inline-block;margin-top:4px;font-weight:600;font-size:14px}
+.t-drought{--c:var(--drought)}.t-landslide{--c:var(--slide)}.t-flood{--c:var(--flood)}.t-storm{--c:var(--storm)}.t-urban{--c:var(--urban)}.t-field{--c:var(--field)}.t-home{--c:var(--home)}
+/* study map */
+.smap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.mapsvg{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--mapsea);box-shadow:var(--sh)}
+#bdmap{width:100%;height:auto;display:block}
+.m-sea{fill:var(--mapsea)}.m-grat{fill:none;stroke:var(--line)}.m-nb{fill:var(--mapnb);stroke:var(--line2);stroke-width:.8}.m-bd{fill:var(--mapbd);stroke:var(--ac);stroke-width:1.3}.m-glow{fill:none;stroke:var(--ac);stroke-width:6;opacity:.22}
+.m-lbl{fill:var(--dim);font:500 10px var(--mono);letter-spacing:.25em}.m-tk{fill:var(--dim);font:10px var(--mono)}.m-ink{fill:var(--tx)}.m-inks{stroke:var(--tx);fill:none}
+#bdmap .pin{cursor:pointer;outline:none}
+#bdmap .pin .pc{fill:var(--c);stroke:var(--mapsea);stroke-width:2}
+#bdmap .pin .pp{fill:none;stroke:var(--c);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
+#bdmap .pin text{fill:var(--tx);font:500 11px var(--mono);paint-order:stroke;stroke:var(--mapsea);stroke-width:3px}
+#bdmap .pin.sel .pc{r:8}#bdmap .pin.sel text{fill:var(--c);font-weight:600}
+#bdmap .pin:focus-visible .pc{stroke:var(--tx)}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+#bdh{opacity:0;transition:opacity .5s}#bdmap.nat #bdh{opacity:1}
+.sites{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sites button{font:500 13px Inter,sans-serif;padding:7px 13px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--mut);cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:all .2s}
+.sites button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.sites button:hover,.sites button.sel{color:var(--tx);border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+#site-det{min-height:220px}
+#site-det .it{padding:12px 0;border-top:1px dashed var(--line2)}
+#site-det .it small{font:600 11px var(--mono);color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+#site-det .it p{color:var(--tx);font-size:14.5px;margin-top:2px}
+#site-det .ll{font:12px var(--mono);color:var(--dim)}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 16px;border-top:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--mut)}.mlegend span{display:inline-flex;align-items:center;gap:7px}.mlegend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mapsvg.nomap #bdmap{display:none}.mapsvg .nm{display:none;padding:30px;color:var(--mut);font-size:14px}.mapsvg.nomap .nm{display:block}
+.disc{font-size:12.5px;color:var(--dim);margin-top:10px}
+/* publications */
+.pc{padding:18px 22px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:end}
+.pc .pt{grid-column:1;font:600 16px/1.45 var(--disp);color:var(--tx)}.pc a.pt:hover{color:var(--ac);text-decoration:none}
+.pc .pa{grid-column:1;font-size:13.5px;color:var(--mut)}.pc .pa b{color:var(--tx);font-weight:700}
+.pc .pv{grid-column:1;font-size:13.5px;color:var(--tx2);font-style:italic}.pc .pv a{font-style:normal}
+.pc .pd{grid-column:1;font-size:14px;color:var(--mut);margin-top:4px}
+.pc .pi{grid-column:2;grid-row:1/span 4;display:flex;gap:6px;align-self:end}
+.pc .ib{width:34px;height:34px}
+.jr{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:6px;grid-column:1}.jr span{font:500 11px var(--mono);padding:2px 8px;border-radius:6px;background:var(--chip);color:var(--tx2)}
+/* skills */
+.skl{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
 .sphere{position:relative;height:440px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
-.sphere span{position:absolute;left:50%;top:50%;white-space:nowrap;font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);will-change:transform,opacity}
-.sphere .g1{background:var(--ac);color:var(--onac);border-color:var(--ac)}.sphere .g2{border-color:var(--ac);color:var(--ac)}.sphere .g3{color:var(--mut)}
-.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-.d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.d.g1{background:var(--ac)}.d.g2{border:2px solid var(--ac)}.d.g3{background:var(--mut);opacity:.6}
-details.cat{margin-top:22px}details.cat summary{cursor:pointer;color:var(--ac);font-weight:600}
-.ring{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.rb{display:none;position:absolute;top:50%;z-index:5;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:22px;place-items:center;cursor:pointer}#rp{left:6px}#rn{right:6px}
-.ringwrap.on{position:relative;height:420px;perspective:1100px;overflow:hidden}.ringwrap.on .rb{display:grid}
+.sphere span{position:absolute;left:50%;top:50%;white-space:nowrap;font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--tx2);will-change:transform,opacity}
+.sphere .g1{background:var(--btn);color:var(--btntx);border-color:var(--btn);font-weight:600}.sphere .g2{border-color:var(--ac);color:var(--ac)}.sphere .g3{color:var(--mut)}
+.scat h5{font:600 15px var(--disp);margin:18px 0 10px}.scat h5:first-child{margin-top:0}
+.tags span{display:inline-block;background:var(--card);border:1px solid var(--line2);border-radius:99px;padding:5px 13px;margin:0 6px 8px 0;font-size:13.5px;color:var(--tx2);transition:transform .2s,border-color .2s}.tags span:hover{transform:translateY(-2px);border-color:var(--ac)}
+/* awards */
+.ring{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.award{cursor:pointer}.award:focus-visible{border-color:var(--ac);outline:none}
+.award::after{content:"View details →";display:block;margin-top:10px;font-weight:600;font-size:13px;color:var(--ac)}
+.thw{position:relative;height:140px;border-radius:12px;margin:0 0 14px;overflow:hidden;background:radial-gradient(circle at 30% 30%,rgba(242,204,74,.3),transparent 60%),linear-gradient(135deg,#132a45,#0a1626);display:grid;place-items:center}
+.thw svg{width:44px;height:44px;color:#f2cc4a}
+.thw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rb{display:none;position:absolute;top:50%;z-index:5;width:42px;height:42px;margin-top:-21px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--tx);font-size:22px;place-items:center;cursor:pointer;box-shadow:var(--sh)}#rp{left:6px}#rn{right:6px}.rb:hover{border-color:var(--ac);color:var(--ac)}
+.ringwrap.on{position:relative;height:440px;perspective:1100px;overflow:hidden}.ringwrap.on .rb{display:grid}
 .ringwrap.on .ring{display:block;position:absolute;inset:0;transform-style:preserve-3d}
-.ringwrap.on .card{position:absolute;left:50%;top:12px;width:270px;height:350px;margin-left:-135px;overflow:hidden;backface-visibility:hidden}
-.ringwrap.on .th{height:110px}.ringwrap.on .card:hover{border-color:var(--ac);box-shadow:0 14px 30px rgba(0,0,0,.2)}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-.cite .tt{font-weight:600;color:var(--tx)}.cite .ds{color:var(--mut)}
-.th{width:100%;height:150px;object-fit:cover;border-radius:8px;margin:0 0 12px;display:block}
-footer{margin-top:56px;border-top:1px solid var(--bd);padding:28px 20px;text-align:center;color:var(--mut);font-size:14px}
+.ringwrap.on .card{position:absolute;left:50%;top:16px;width:270px;height:370px;margin-left:-135px;overflow:hidden;backface-visibility:hidden}
+.ringwrap.on .thw{height:116px}
+.item{padding:14px 0;border-bottom:1px dashed var(--line2)}.item:first-child{padding-top:0}.item:last-child{border:0;padding-bottom:0}
+.item h3{font:600 16px/1.4 var(--disp);margin:0 0 4px}.item p{margin:0;color:var(--mut);font-size:14.5px}
+.lead-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.lead-g b{display:block;font:600 16px var(--disp)}.lead-g span{font-size:14px;color:var(--mut)}.lead-g small{font:500 11.5px var(--mono);color:var(--ac)}
+/* outreach */
+.out{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#06121f;margin-top:16px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{margin:0 0 14px}.ph img{width:100%;height:auto;display:block;border-radius:12px}.ph figcaption{font-size:12px;color:var(--dim);margin-top:6px}
+/* contact */
+.contact{text-align:center;padding:54px 24px;border-radius:26px}
+.contact h2{font:700 clamp(30px,4.5vw,46px)/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 12px}
+.contact p{color:var(--mut);max-width:540px;margin:0 auto 24px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--dim);font-size:13px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(2,6,12,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}.modal.on{display:flex}
+.mbox{background:var(--card);color:var(--tx);border-radius:18px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:26px;position:relative}
+.mbox.big{max-width:1200px}.mbox.big img{max-height:76vh;object-fit:contain;background:#fff}
+.mbox h3{margin:0 28px 12px 0;font:600 21px/1.35 var(--disp)}.mbox p{color:var(--mut);margin:0 0 12px}
+.mbox img{width:100%;border-radius:10px;margin:0 0 12px;display:block}
+.mx{position:absolute;top:10px;right:14px;border:0;background:none;font-size:28px;line-height:1;color:var(--mut);cursor:pointer}.mx:hover{color:var(--tx)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--btn);color:var(--btntx);font-weight:600;font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;transition:all .3s;z-index:90;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* responsive */
+@media (max-width:960px){
+.links{display:none}.menu{display:inline-grid}
+.about,.smap,.out,.feat,.skl{grid-template-columns:1fr}
+.feat .two{grid-template-columns:1fr;gap:0}.feat{padding:18px;gap:20px}
+.portrait{max-width:360px;width:100%;margin:auto;order:-1}
+.stats{grid-template-columns:repeat(2,1fr);margin-top:-70px}
+.glab{display:none}
+}
+@media (max-width:560px){
+.hero{padding-top:120px}.pill{padding-left:16px}.pbtn.c{display:none}
+section{padding-top:70px}.stat b{font-size:28px}.sphere{height:360px}
+.pc{grid-template-columns:1fr}.pc .pi{grid-column:1;grid-row:auto;margin-top:8px}
+.erow{grid-template-columns:1fr}.erow .yr{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav><div class="bar"><b>Shafiq Mahmud</b><ul class="links" id="links">
-<li><a href="#about">About</a></li><li><a href="#interests">Interests</a></li><li><a href="#education">Education</a></li>
-<li class="has"><a href="#research">Research</a><ul class="sub"><li><a href="#thesis">Thesis & ongoing</a></li><li><a href="#review">Under review</a></li><li><a href="#preprint">Preprint</a></li><li><a href="#conference">Conference paper</a></li><li><a href="#report">Technical report</a></li></ul></li>
-<li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li>
-<li class="has"><a href="#beyond">Awards</a><ul class="sub"><li><a href="#honors">Honors & awards</a></li><li><a href="#fieldexp">Field experience</a></li><li><a href="#leadership">Leadership</a></li></ul></li>
-<li class="has"><a href="#outreach">Outreach</a><ul class="sub r"><li><a href="#youtube">YouTube tutorials</a></li><li><a href="#photo-work">Photography & drone</a></li></ul></li>
-<li><a href="#contact">Contact</a></li>
-</ul></div></nav>
-<main>
-<header class="hero">
-<div class="av"><img src="photo.jpg" alt="Shafiq Mahmud" onerror="this.remove()">SM</div>
-<div>
-<span class="open">Seeking graduate research opportunities</span>
+<div id="prog"></div>
+<header class="topbar"><nav class="pill" aria-label="Main">
+<a class="brand" href="#top">Shafiq<span>.</span></a>
+<ul class="links" id="links">
+<li class="has"><a href="#about">About</a><ul class="sub"><li><a href="#about">About me</a></li><li><a href="#interests">Research interests</a></li><li><a href="#education">Education</a></li></ul></li>
+<li class="has"><a href="#selected">Research</a><ul class="sub"><li><a href="#selected">Selected research</a></li><li><a href="#studymap">Study areas</a></li><li><a href="#research">Publications</a></li></ul></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li class="has"><a href="#beyond">Awards</a><ul class="sub"><li><a href="#honors">Honors &amp; awards</a></li><li><a href="#fieldexp">Field experience</a></li><li><a href="#leadership">Leadership</a></li></ul></li>
+<li><a href="#outreach">Outreach</a></li>
+</ul>
+<div class="nr"><button class="ib" id="themeBtn" aria-label="Switch to night theme" title="Switch theme"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="themeIco" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="pbtn c" href="#contact">Contact</a><button class="ib menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</nav>
+<div class="mpanel" id="mpanel"><a href="#about">About</a><a class="s" href="#interests">Research interests</a><a class="s" href="#education">Education</a><a href="#selected">Selected research</a><a class="s" href="#studymap">Study areas</a><a class="s" href="#research">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#beyond">Awards &amp; experience</a><a href="#outreach">Outreach</a><a href="#contact">Contact</a></div>
+</header>
+
+<header class="hero" id="top">
+<canvas id="topo" aria-hidden="true"></canvas>
+<span class="chip"><i></i>Seeking graduate research opportunities</span>
 <h1>Shafiq Mahmud</h1>
-<div class="tag">GIS · Remote Sensing · GeoAI & Geospatial Machine Learning</div>
-<a class="btn p" href="#research">Research</a><a class="btn" href="CV_Shafiq_Mahmud.pdf" download>Download CV</a><a class="btn" href="mailto:shafiqmahmud35@gmail.com">Email</a><a class="btn" href="https://www.linkedin.com/in/mahmud-shafiq/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://scholar.google.com/citations?hl=en&amp;user=vE95BqUAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a><a class="btn" href="https://www.researchgate.net/profile/Shafiq-Mahmud" target="_blank" rel="noopener">ResearchGate ↗</a>
+<p class="tagl">GIS · Remote Sensing · GeoAI &amp; Geospatial Machine Learning</p>
+<p class="lead">I use machine learning and satellite data to map drought, flood and landslide risk in Bangladesh, and to measure how far those maps can be trusted.</p>
+<div class="hbtns">
+<a class="pbtn" href="CV_Shafiq_Mahmud.pdf" download><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a>
+<a class="ib" href="mailto:shafiqmahmud35@gmail.com" aria-label="Email" title="Email"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+<a class="ib" href="https://scholar.google.com/citations?hl=en&amp;user=vE95BqUAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg></a>
+<a class="ib" href="https://www.researchgate.net/profile/Shafiq-Mahmud" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><span style="font:700 12px Inter,sans-serif">R<sup style="font-size:8px">G</sup></span></a>
+<a class="ib" href="https://www.linkedin.com/in/mahmud-shafiq/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span style="font:700 14px Inter,sans-serif">in</span></a>
+<a class="ib" href="https://www.youtube.com/@holudhimukalorab" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+</div>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+<div class="gwrap"><canvas id="globe" role="img" aria-label="Rotating globe with Bangladesh highlighted and pulses at the study sites"></canvas>
+<div class="glab l">STUDY REGION<br><b>BANGLADESH</b></div><div class="glab r">DRAG TO ROTATE<br>SITES MAPPED BELOW</div></div>
+<div class="stats">
+<div class="stat"><b data-to="1">0</b><span>Manuscript under review</span></div>
+<div class="stat"><b data-to="2">0</b><span>Preprints on EarthArXiv</span></div>
+<div class="stat"><b data-to="1">0</b><span>Conference paper presented</span></div>
+<div class="stat"><b data-to="3">0</b><span>Ongoing research works</span></div>
 </div>
 </header>
-<div class="stats"><div><b>1</b><span>Manuscript under review</span></div><div><b>2</b><span>Preprints on EarthArXiv</span></div><div><b>1</b><span>Conference paper presented</span></div><div><b>3</b><span>Ongoing research works</span></div></div>
 
-<section id="about"><h2>About</h2>
-<p>I am a final-year undergraduate in Urban and Regional Planning at CUET with a strong research orientation and a technical foundation in geospatial analysis, remote sensing and machine learning. I am a co-author of two preprints and a conference paper, with a manuscript under review and an undergraduate thesis in progress on machine learning-based agricultural drought risk assessment. I am seeking graduate research opportunities.</p></section>
-
-<section id="interests"><h2>Research Interests</h2>
-<div class="grid">
-<div class="card"><h3>Geospatial Artificial Intelligence (GeoAI) and Machine Learning</h3><p>Spatial prediction, susceptibility modeling, model generalization and uncertainty quantification.</p></div>
-<div class="card"><h3>Remote Sensing and GIS</h3><p>Satellite-based environmental monitoring, geospatial data analysis and spatial modeling.</p></div>
-<div class="card"><h3>Hydrology and Water Resources</h3><p>Flood and drought assessment, hydrological modeling and water-related risk analysis.</p></div>
-<div class="card"><h3>Climate Change, Environmental Hazards and Resilience</h3><p>Agricultural drought, flood and landslide susceptibility, climate-related risks and environmental resilience.</p></div>
-</div></section>
-
-<section id="education"><h2>Education</h2>
-<div class="grid">
-<div class="card"><span class="pill">2023 – Present</span><h3>Bachelor of Urban and Regional Planning</h3><p>Chittagong University of Engineering and Technology (CUET). CGPA 3.35/4.00 (up to 6th semester).</p></div>
-<div class="card"><span class="pill">2021</span><h3>HSC, Dhaka College</h3><p>GPA 5.00/5.00</p></div>
-<div class="card"><span class="pill">2019</span><h3>SSC, Basurhat A.H.C Government High School</h3><p>GPA 5.00/5.00</p></div>
-</div></section>
-
-<section id="research"><h2>Research & Publications</h2>
-<h4 id="thesis">Thesis and ongoing research</h4>
-<div class="card">
-<div class="item"><p class="cite"><span class="tt">Machine learning-based agricultural drought risk assessment in Bangladesh.</span> <span class="ds">Applies machine learning to assess agricultural drought risk across Bangladesh.</span> Undergraduate thesis (ongoing).</p></div>
-<div class="item"><p class="cite"><span class="tt">Uncertainty-informed bivariate decision zones for storm-impact susceptibility in the cyclone-exposed southwestern coast of Bangladesh.</span> <span class="ds">Combines susceptibility with its uncertainty to delineate decision zones for storm impacts.</span> Baidya, A., Chowdhury, A., <b>Mahmud, S.</b>, Rahman, M. A.* & Ahmed, T. (ongoing; *corresponding author).</p></div>
-<div class="item"><p class="cite"><span class="tt">Coastal land dynamics of Noakhali, Bangladesh (2000–2020): a multi-sensor remote sensing analysis and engineering assessment for economic zone development.</span> <span class="ds">Tracks two decades of land change using multi-sensor remote sensing to assess suitability for economic zone development.</span> (ongoing).</p></div>
+<main>
+<section id="about">
+<div class="sh"><span class="kick">About</span><h2>About Me</h2></div>
+<div class="about">
+<div>
+<p class="bio">I am a final-year undergraduate in <b>Urban and Regional Planning at CUET</b> with a strong research orientation and a technical foundation in <b>geospatial analysis, remote sensing and machine learning</b>. I am a co-author of two preprints and a conference paper, with a manuscript under review and an undergraduate thesis in progress on <b>machine learning-based agricultural drought risk assessment</b>. I am seeking graduate research opportunities.</p>
+<div class="loc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Chattogram, Bangladesh</div>
+<div class="cur">
+<div style="--c:var(--drought)"><i></i><span><b>Thesis in progress:</b> ML-based agricultural drought risk, Bangladesh</span></div>
+<div style="--c:var(--slide)"><i></i><span><b>Under review:</b> landslide susceptibility, Journal of Mountain Science</span></div>
+<div style="--c:var(--storm)"><i></i><span><b>Ongoing:</b> storm-impact decision zones and coastal land dynamics</span></div>
 </div>
-<h4 id="review">Manuscript under review</h4>
-<div class="card"><div class="item"><p class="cite"><a class="tt" href="https://doi.org/10.31223/X55J40" target="_blank" rel="noopener">Uncertainty-aware Bayesian machine learning for landslide susceptibility mapping in the Chattogram metropolitan hill system, Bangladesh.</a> <span class="ds">Maps landslide susceptibility with Bayesian machine learning that quantifies prediction uncertainty.</span> Murad, G., Rahman, M. A., Srabony, S. C. & <b>Mahmud, S.</b> <i>Journal of Mountain Science</i> (under review; SCIE, Scopus, IF: 2.7, JCR Q3 | Scopus Q2). Preprint: <a href="https://doi.org/10.31223/X55J40" target="_blank" rel="noopener">doi.org/10.31223/X55J40</a>.</p></div></div>
-<h4 id="preprint">Preprint</h4>
-<div class="card"><div class="item"><p class="cite"><a class="tt" href="https://doi.org/10.31223/X5JJ5S" target="_blank" rel="noopener">Enhancing the generalization of flood susceptibility models: a leakage-aware ensemble framework for deltaic landscapes.</a> <span class="ds">Improves the generalization of flood susceptibility models in deltaic landscapes using a leakage-aware ensemble framework.</span> <b>Mahmud, S.</b>, Murad, G. & Rahman, M. A. EarthArXiv, 2026. <a href="https://doi.org/10.31223/X5JJ5S" target="_blank" rel="noopener">doi.org/10.31223/X5JJ5S</a>.</p></div></div>
-<h4 id="conference">Conference paper</h4>
-<div class="card"><div class="item"><p class="cite"><a class="tt" href="https://www.researchgate.net/publication/399724034_National-Scale_Drought_Mapping_Using_Satellite-Derived_Biophysical_Indices_Towards_a_Robust_Drought_Monitoring_System_in_Bangladesh" target="_blank" rel="noopener">National-scale drought mapping using satellite-derived biophysical indices: towards a robust drought monitoring system in Bangladesh.</a> <span class="ds">Maps drought nationwide from satellite-derived biophysical indices.</span> Sarker, S., <b>Mahmud, S.</b>, Monjur, A., Talbi, M. A. & Sikder, J. Presented at Int. Conf. on Civil Engineering Research & Innovations, RUET, 12–14 Dec 2025 (Paper ID: 336).</p></div></div>
-<h4 id="report">Technical report</h4>
-<div class="card"><div class="item"><p class="cite"><span class="tt">Fragile slopes, damaged roads: an investigation into clustered landslides along the Rajasthali–Saichal segment of the Border Road, Bangladesh.</span> <b>Mahmud, S.</b>, Murad, G. & Rahman, M. A. Newsletter report (unpublished).</p></div></div>
+<div class="hbtns" style="justify-content:flex-start"><a class="pbtn" href="mailto:shafiqmahmud35@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send me an email</a><a class="gbtn" href="CV_Shafiq_Mahmud.pdf" download>Download CV</a></div>
+</div>
+<div class="portrait"><img src="photo.jpg" alt="Shafiq Mahmud" onerror="this.remove()">SM</div>
+</div>
 </section>
 
-<section id="projects"><h2>Academic Projects</h2>
+<section id="interests">
+<div class="sh"><span class="kick">Focus</span><h2>Research Interests</h2></div>
 <div class="grid">
-<div class="card"><span class="pill">URP 436 · Climate and Disaster Management Sessional</span><h3>Air quality assessment, Chattogram City Corporation</h3><p>Assessed air quality and its impact on the city.</p><a class="lnk" href="air-quality-chattogram.pdf" target="_blank" rel="noopener">View report (PDF) ↗</a></div>
-<div class="card"><span class="pill">URP 366 · Advanced GIS Lab</span><h3>Flood susceptibility mapping, Noakhali</h3><p>Mapped flood susceptibility using an artificial neural network (ANN).</p><a class="lnk" href="flood-ann.pdf" target="_blank" rel="noopener">View report (PDF) ↗</a></div>
-<div class="card"><span class="pill">URP 364 · Remote Sensing and Photogrammetry Lab</span><h3>Nighttime light and urban vulnerability, Dhaka</h3><p>Assessed spatio-temporal change in nighttime light emissions as an indicator of urban vulnerability.</p><a class="lnk" href="nightlight-dhaka.pdf" target="_blank" rel="noopener">View report (PDF) ↗</a></div>
-</div></section>
+<div class="card hov" style="--c:var(--ac)"><svg class="ic ic-net" viewBox="0 0 64 64" aria-hidden="true"><g stroke="currentColor" stroke-width="1.3" opacity=".6" fill="none"><path d="M10 16L32 10M10 16L32 32M10 16L32 54M10 48L32 10M10 48L32 32M10 48L32 54M32 10L54 22M32 32L54 22M32 54L54 22M32 10L54 44M32 32L54 44M32 54L54 44"/></g><g fill="currentColor"><circle cx="10" cy="16" r="4"/><circle cx="10" cy="48" r="4"/><circle cx="32" cy="10" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="32" cy="54" r="4"/><circle cx="54" cy="22" r="4"/><circle cx="54" cy="44" r="4"/></g></svg><h3>Geospatial Artificial Intelligence (GeoAI) and Machine Learning</h3><p>Spatial prediction, susceptibility modeling, model generalization and uncertainty quantification.</p></div>
+<div class="card hov" style="--c:var(--ac2)"><svg class="ic ic-sat" viewBox="0 0 64 64" aria-hidden="true"><path class="bm" d="M32 18L14 50H50Z" fill="currentColor" opacity=".2"/><g fill="currentColor"><rect x="27" y="8" width="10" height="9" rx="1.5"/><rect x="12" y="10.5" width="13" height="4" opacity=".65"/><rect x="39" y="10.5" width="13" height="4" opacity=".65"/></g><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 54L16 46H58L48 54Z"/><path d="M6 60L16 52H58L48 60Z" opacity=".45"/></g></svg><h3>Remote Sensing and GIS</h3><p>Satellite-based environmental monitoring, geospatial data analysis and spatial modeling.</p></div>
+<div class="card hov" style="--c:var(--flood)"><svg class="ic ic-wave" viewBox="0 0 64 64" aria-hidden="true" style="overflow:hidden"><path d="M32 4c-6 9-10 14-10 19a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="currentColor" opacity=".85"/><g fill="none" stroke="currentColor" stroke-width="2.2"><path class="w" d="M-32 42q8-6 16 0t16 0t16 0t16 0t16 0t16 0"/><path class="w" d="M-32 50q8-6 16 0t16 0t16 0t16 0t16 0t16 0" opacity=".65"/><path class="w" d="M-32 58q8-6 16 0t16 0t16 0t16 0t16 0t16 0" opacity=".35"/></g></svg><h3>Hydrology and Water Resources</h3><p>Flood and drought assessment, hydrological modeling and water-related risk analysis.</p></div>
+<div class="card hov" style="--c:var(--storm)"><svg class="ic ic-cyc" viewBox="0 0 64 64" aria-hidden="true"><g class="sp" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="32" cy="32" r="4"/><path d="M36 32c0 12-14 18-24 10"/><path d="M28 32c0-12 14-18 24-10"/><path d="M32 28c10 0 16 8 14 18" opacity=".55"/><path d="M32 36c-10 0-16-8-14-18" opacity=".55"/></g></svg><h3>Climate Change, Environmental Hazards and Resilience</h3><p>Agricultural drought, flood and landslide susceptibility, climate-related risks and environmental resilience.</p></div>
+</div>
+</section>
 
-<section id="skills"><h2>Skills</h2><div class="sphere" id="sphere" aria-hidden="true"></div><div class="legend"><span><i class="d g1"></i>Geospatial & remote sensing</span><span><i class="d g2"></i>Programming & modeling</span><span><i class="d g3"></i>Design & media</span></div><details class="cat"><summary>View all skills by category</summary><div class="skills">
-<h4>Geospatial & Remote Sensing</h4><span>ArcGIS Pro</span><span>ArcMap</span><span>QGIS</span><span>ERDAS Imagine</span><span>Google Earth Engine</span>
-<h4>Programming & Modeling</h4><span>Python</span><span>R</span><span>JavaScript</span><span>Machine learning</span><span>Susceptibility modeling</span><span>Uncertainty-aware methods</span>
-<h4>Core Competencies</h4><span>Geospatial analysis & modeling</span><span>Disaster risk & vulnerability assessment</span><span>Research & technical writing</span><span>Data-driven decision making</span><span>Team leadership</span>
-<h4>Design & Media</h4><span>AutoCAD</span><span>SketchUp</span><span>Photoshop</span><span>Lightroom</span><span>Premiere Pro</span><span>DaVinci Resolve</span><span>Canva</span><span>Word / Excel / PowerPoint</span>
-<h4>Languages</h4><span>Bangla (native)</span><span>English</span>
-</div></details></section>
+<section id="education">
+<div class="sh"><span class="kick">Education</span><h2>Academic Background</h2></div>
+<div class="edu">
+<div class="card hov erow"><div><div class="inst">Chittagong University of Engineering and Technology (CUET)</div><div class="deg">Bachelor of Urban and Regional Planning</div><div class="gpa">CGPA 3.35/4.00 (up to 6th semester)</div></div><span class="yr">2023 – Present</span><div class="th"><b>Thesis:</b> Machine learning-based agricultural drought risk assessment in Bangladesh (in progress)</div></div>
+<div class="card hov erow"><div><div class="inst">Dhaka College</div><div class="deg">Higher Secondary Certificate (HSC)</div><div class="gpa">GPA 5.00/5.00</div></div><span class="yr">2021</span></div>
+<div class="card hov erow"><div><div class="inst">Basurhat A.H.C Government High School</div><div class="deg">Secondary School Certificate (SSC)</div><div class="gpa">GPA 5.00/5.00</div></div><span class="yr">2019</span></div>
+</div>
+</section>
 
-<section id="beyond"><h2>Awards, Experience &amp; Leadership</h2>
-<h4 id="honors">Honors & Awards</h4>
+<section id="selected">
+<div class="sh"><span class="kick">Research</span><h2>Selected Research</h2><p>Figures from my thesis, papers and field work. Select a figure to enlarge it.</p></div>
+
+<article class="card feat t-drought">
+<div class="fig">
+<div class="ftabs"><button data-i="0" aria-pressed="true">Hazard by season</button><button data-i="1" aria-pressed="false">Priority upazilas</button></div>
+<figure data-i="0"><img src="img/drought-hazard.jpg" width="1300" height="1766" loading="lazy" tabindex="0" alt="Three maps of Bangladesh showing agricultural drought hazard class by upazila in the pre-monsoon, monsoon and post-monsoon seasons"><figcaption>Agricultural drought hazard class by upazila in the pre-monsoon, monsoon and post-monsoon seasons.</figcaption></figure>
+<figure data-i="1" hidden><img src="img/drought-priority.jpg" width="1300" height="1780" loading="lazy" tabindex="0" alt="Three maps of Bangladesh showing priority upazilas by dominant drought risk driver in each season"><figcaption>Priority upazilas (High or Very High risk) by dominant driver: hazard, exposure, vulnerability or compound. Outlined upazilas are stable hotspots.</figcaption></figure>
+</div>
+<div class="ftx">
+<span class="bdg">Undergraduate thesis · in progress</span>
+<h3>Machine learning-based agricultural drought risk assessment in Bangladesh</h3>
+<p>I downscale a soil moisture deficit index (SMDI) to upazila level with machine learning and use SHAP to see which predictors drive it. Combining the hazard with exposure and vulnerability gives a risk map for each season. The last step ranks priority upazilas by their dominant driver, so that recommendations can target the cause.</p>
+<dl class="facts"><dt>Unit</dt><dd>Upazila, three seasons</dd><dt>Methods</dt><dd>ML downscaling, SHAP, composite risk index</dd><dt>Checks</dt><dd>FAO ASIS, CDMP drought years, BMD station soil moisture</dd></dl>
+<div class="flinks"><a class="lnk" href="#thesis">Thesis entry →</a><a class="lnk" href="#conference">Related conference paper →</a></div>
+</div>
+</article>
+
+<article class="card feat wide t-flood">
+<div class="ftx">
+<span class="bdg">First author · Preprint, EarthArXiv 2026</span>
+<h3><a href="https://doi.org/10.31223/X5JJ5S" target="_blank" rel="noopener">Enhancing the generalization of flood susceptibility models: a leakage-aware ensemble framework for deltaic landscapes</a></h3>
+<div class="two">
+<p>The August 2024 flood hit Noakhali, Feni and Lakshmipur. We mapped the flooded area from Sentinel-1 SAR and used it as the flood inventory. Models are compared under spatial block cross-validation, so that nearby samples cannot leak between training and test data and inflate accuracy.</p>
+<p>The final map reports susceptibility together with the spread of predictions across fold models and the area where the model applies. These two extra layers show where the map can be relied on and where it cannot.</p>
+</div>
+</div>
+<div class="fig">
+<div class="ftabs"><button data-i="0" aria-pressed="true">Results</button><button data-i="1" aria-pressed="false">Study area &amp; flood inventory</button></div>
+<figure data-i="0"><img src="img/flood-results.jpg" width="2000" height="935" loading="lazy" tabindex="0" alt="Three maps of Greater Noakhali: flood susceptibility class, prediction uncertainty and area of applicability"><figcaption>(a) Flood susceptibility class, (b) standard deviation of predicted probability across 10 fold models, (c) area of applicability. Figure from the latest version of the manuscript.</figcaption></figure>
+<figure data-i="1" hidden><img src="img/flood-study-area.jpg" width="1600" height="1236" loading="lazy" tabindex="0" alt="Study area map of Noakhali, Feni and Lakshmipur with the August 2024 flooded area and flood and non-flood sample points"><figcaption>Study area and flood inventory: area flooded in August 2024 (Sentinel-1) with 4,098 flood and 10,861 non-flood samples.</figcaption></figure>
+</div>
+<div class="flinks"><a class="lnk" href="https://doi.org/10.31223/X5JJ5S" target="_blank" rel="noopener">Read the preprint ↗</a><a class="lnk" href="#projects">Earlier course project: ANN flood mapping →</a></div>
+</article>
+
+<article class="card feat t-landslide">
+<div class="fig">
+<div class="ftabs"><button data-i="0" aria-pressed="true">Chattogram inventory</button><button data-i="1" aria-pressed="false">Border Road sites</button><button data-i="2" aria-pressed="false">Drone: slope failure</button><button data-i="3" aria-pressed="false">Drone: close view</button></div>
+<figure data-i="0"><img src="img/landslide-chattogram.jpg" width="1600" height="1236" loading="lazy" tabindex="0" alt="Study area map of the Chattogram metropolitan hill system with landslide inventory points"><figcaption>Study area and landslide inventory, Chattogram metropolitan hill system.</figcaption></figure>
+<figure data-i="1" hidden><img src="img/border-road-sites.jpg" width="1600" height="1236" loading="lazy" tabindex="0" alt="Map of landslide locations along the Border Road across Rajasthali, Belai Chhari, Rowangchhari and Bandarban Sadar"><figcaption>Landslide locations along the Border Road segment across Rajasthali, Belai Chhari, Rowangchhari and Bandarban Sadar.</figcaption></figure>
+<figure data-i="2" hidden><img src="img/drone-border-road-1.jpg" width="1600" height="1067" loading="lazy" tabindex="0" alt="Aerial drone photo of a large slope failure beside a winding hill road, partly covered with geobags"><figcaption>Drone view of a slope failure and geobag repair beside the Border Road, September 2024.</figcaption></figure>
+<figure data-i="3" hidden><img src="img/drone-border-road-2.jpg" width="1600" height="1067" loading="lazy" tabindex="0" alt="Close aerial view of a failed cut slope with displaced geobags next to a road"><figcaption>Close view of a failed cut slope with displaced geobags, September 2024.</figcaption></figure>
+</div>
+<div class="ftx">
+<span class="bdg">Landslides · Chittagong hills</span>
+<div class="sw"><small>Co-author · under review, Journal of Mountain Science</small><a class="t" href="https://doi.org/10.31223/X55J40" target="_blank" rel="noopener">Uncertainty-aware Bayesian machine learning for landslide susceptibility mapping in the Chattogram metropolitan hill system, Bangladesh</a><p>Bayesian models map landslide susceptibility in the hills inside the Chattogram metropolitan area from a mapped landslide inventory, and report the uncertainty of each prediction.</p></div>
+<div class="sw"><small>First author · technical report</small><span class="t">Fragile slopes, damaged roads: an investigation into clustered landslides along the Rajasthali–Saichal segment of the Border Road, Bangladesh</span><p>Landslide sites across Rajasthali, Belai Chhari, Rowangchhari and Bandarban Sadar, documented with drone imagery in September 2024.</p></div>
+<div class="flinks"><a class="lnk" href="https://doi.org/10.31223/X55J40" target="_blank" rel="noopener">Read the preprint ↗</a><a class="lnk" href="#report">Report entry →</a></div>
+</div>
+</article>
+</section>
+
+<section id="studymap">
+<div class="sh"><span class="kick">Geography</span><h2>Study Areas</h2><p>Where each study sits. Select a site to see the related work.</p></div>
+<div class="smap">
+<div class="mapsvg" id="mapbox"><svg id="bdmap" viewBox="0 0 520 600" role="img" aria-label="Map of Bangladesh with study sites"></svg><div class="nm">The map needs an internet connection to load boundaries. The study sites are listed alongside.</div>
+<div class="mlegend"><span class="t-drought"><i></i>Drought</span><span class="t-landslide"><i></i>Landslide</span><span class="t-flood"><i></i>Flood &amp; coast</span><span class="t-storm"><i></i>Storm</span><span class="t-urban"><i></i>Urban</span><span class="t-field"><i></i>Field</span><span class="t-home"><i></i>CUET</span></div></div>
+<div><div class="sites" id="site-list"></div><div class="card" id="site-det"></div><p class="disc">Pin positions are approximate.</p></div>
+</div>
+</section>
+
+<section id="research">
+<div class="sh"><span class="kick">Output</span><h2>Research &amp; Publications</h2></div>
+<h4 class="gh" id="review">Manuscript under review <span>(1)</span></h4>
+<div class="card pc hov"><a class="pt" href="https://doi.org/10.31223/X55J40" target="_blank" rel="noopener">Uncertainty-aware Bayesian machine learning for landslide susceptibility mapping in the Chattogram metropolitan hill system, Bangladesh.</a><div class="pa">Murad, G., Rahman, M. A., Srabony, S. C. &amp; <b>Mahmud, S.</b></div><div class="pv">Journal of Mountain Science (under review). Preprint: <a href="https://doi.org/10.31223/X55J40" target="_blank" rel="noopener">doi.org/10.31223/X55J40</a></div><div class="jr"><span>SCIE</span><span>Scopus</span><span>IF 2.7</span><span>JCR Q3</span><span>Scopus Q2</span></div><div class="pi"><button class="ib cp" aria-label="Copy citation" title="Copy citation"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.7-1.3C8 14.8 8.6 13.6 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.7-1.3c1.7-.9 2.3-2.1 2.4-3.7H15z"/></svg></button><a class="ib" href="https://doi.org/10.31223/X55J40" target="_blank" rel="noopener" aria-label="Open preprint" title="Open preprint"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
+
+<h4 class="gh" id="preprint">Preprint <span>(1)</span></h4>
+<div class="card pc hov"><a class="pt" href="https://doi.org/10.31223/X5JJ5S" target="_blank" rel="noopener">Enhancing the generalization of flood susceptibility models: a leakage-aware ensemble framework for deltaic landscapes.</a><div class="pa"><b>Mahmud, S.</b>, Murad, G. &amp; Rahman, M. A.</div><div class="pv">EarthArXiv, 2026. <a href="https://doi.org/10.31223/X5JJ5S" target="_blank" rel="noopener">doi.org/10.31223/X5JJ5S</a></div><div class="pi"><button class="ib cp" aria-label="Copy citation" title="Copy citation"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.7-1.3C8 14.8 8.6 13.6 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.7-1.3c1.7-.9 2.3-2.1 2.4-3.7H15z"/></svg></button><a class="ib" href="https://doi.org/10.31223/X5JJ5S" target="_blank" rel="noopener" aria-label="Open preprint" title="Open preprint"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
+
+<h4 class="gh" id="conference">Conference paper <span>(1)</span></h4>
+<div class="card pc hov"><a class="pt" href="https://www.researchgate.net/publication/399724034_National-Scale_Drought_Mapping_Using_Satellite-Derived_Biophysical_Indices_Towards_a_Robust_Drought_Monitoring_System_in_Bangladesh" target="_blank" rel="noopener">National-scale drought mapping using satellite-derived biophysical indices: towards a robust drought monitoring system in Bangladesh.</a><div class="pa">Sarker, S., <b>Mahmud, S.</b>, Monjur, A., Talbi, M. A. &amp; Sikder, J.</div><div class="pv">Presented at Int. Conf. on Civil Engineering Research &amp; Innovations, RUET, 12–14 Dec 2025 (Paper ID: 336).</div><div class="pi"><button class="ib cp" aria-label="Copy citation" title="Copy citation"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.7-1.3C8 14.8 8.6 13.6 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.7-1.3c1.7-.9 2.3-2.1 2.4-3.7H15z"/></svg></button><a class="ib" href="https://www.researchgate.net/publication/399724034_National-Scale_Drought_Mapping_Using_Satellite-Derived_Biophysical_Indices_Towards_a_Robust_Drought_Monitoring_System_in_Bangladesh" target="_blank" rel="noopener" aria-label="Open on ResearchGate" title="Open on ResearchGate"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
+
+<h4 class="gh" id="thesis">Thesis and ongoing research <span>(3)</span></h4>
+<div class="card pc hov"><span class="pt">Machine learning-based agricultural drought risk assessment in Bangladesh.</span><div class="pd">Applies machine learning to assess agricultural drought risk across Bangladesh.</div><div class="pv">Undergraduate thesis (ongoing).</div></div>
+<div class="card pc hov"><span class="pt">Uncertainty-informed bivariate decision zones for storm-impact susceptibility in the cyclone-exposed southwestern coast of Bangladesh.</span><div class="pa">Baidya, A., Chowdhury, A., <b>Mahmud, S.</b>, Rahman, M. A.* &amp; Ahmed, T.</div><div class="pd">Combines susceptibility with its uncertainty to delineate decision zones for storm impacts.</div><div class="pv">Ongoing; *corresponding author.</div></div>
+<div class="card pc hov"><span class="pt">Coastal land dynamics of Noakhali, Bangladesh (2000–2020): a multi-sensor remote sensing analysis and engineering assessment for economic zone development.</span><div class="pd">Tracks two decades of land change using multi-sensor remote sensing to assess suitability for economic zone development.</div><div class="pv">Ongoing.</div></div>
+
+<h4 class="gh" id="report">Technical report <span>(1)</span></h4>
+<div class="card pc hov"><span class="pt">Fragile slopes, damaged roads: an investigation into clustered landslides along the Rajasthali–Saichal segment of the Border Road, Bangladesh.</span><div class="pa"><b>Mahmud, S.</b>, Murad, G. &amp; Rahman, M. A.</div><div class="pv">Newsletter report (unpublished).</div></div>
+</section>
+
+<section id="projects">
+<div class="sh"><span class="kick">Coursework</span><h2>Academic Projects</h2></div>
+<div class="grid">
+<div class="card hov"><span class="pill2">URP 436 · Climate and Disaster Management Sessional</span><h3>Air quality assessment, Chattogram City Corporation</h3><p>Assessed air quality and its impact on the city.</p><a class="lnk" style="margin-top:12px" href="air-quality-chattogram.pdf" target="_blank" rel="noopener">View report (PDF) ↗</a></div>
+<div class="card hov"><span class="pill2">URP 366 · Advanced GIS Lab</span><h3>Flood susceptibility mapping, Noakhali</h3><p>Mapped flood susceptibility using an artificial neural network (ANN).</p><a class="lnk" style="margin-top:12px" href="flood-ann.pdf" target="_blank" rel="noopener">View report (PDF) ↗</a></div>
+<div class="card hov"><span class="pill2">URP 364 · Remote Sensing and Photogrammetry Lab</span><h3>Nighttime light and urban vulnerability, Dhaka</h3><p>Assessed spatio-temporal change in nighttime light emissions as an indicator of urban vulnerability.</p><a class="lnk" style="margin-top:12px" href="nightlight-dhaka.pdf" target="_blank" rel="noopener">View report (PDF) ↗</a></div>
+</div>
+</section>
+
+<section id="skills">
+<div class="sh"><span class="kick">Toolkit</span><h2>Skills</h2></div>
+<div class="skl">
+<div class="sphere" id="sphere" aria-hidden="true"></div>
+<div class="scat tags">
+<h5>Geospatial &amp; Remote Sensing</h5><span>ArcGIS Pro</span><span>ArcMap</span><span>QGIS</span><span>ERDAS Imagine</span><span>Google Earth Engine</span>
+<h5>Programming &amp; Modeling</h5><span>Python</span><span>R</span><span>JavaScript</span><span>Machine learning</span><span>Susceptibility modeling</span><span>Uncertainty-aware methods</span>
+<h5>Core Competencies</h5><span>Geospatial analysis &amp; modeling</span><span>Disaster risk &amp; vulnerability assessment</span><span>Research &amp; technical writing</span><span>Data-driven decision making</span><span>Team leadership</span>
+<h5>Design &amp; Media</h5><span>AutoCAD</span><span>SketchUp</span><span>Photoshop</span><span>Lightroom</span><span>Premiere Pro</span><span>DaVinci Resolve</span><span>Canva</span><span>Word / Excel / PowerPoint</span>
+<h5>Languages</h5><span>Bangla (native)</span><span>English</span>
+</div>
+</div>
+</section>
+
+<section id="beyond">
+<div class="sh"><span class="kick">Beyond research</span><h2>Awards, Experience &amp; Leadership</h2></div>
+<h4 class="gh" id="honors">Honors &amp; Awards</h4>
 <div class="ringwrap" id="ringwrap"><div class="ring" id="ring">
-<div class="card award" tabindex="0" data-a="unops"><img class="th" src="unops-1.jpg" alt="" onerror="this.remove()"><span class="pill">First Prize</span><h3>Carbon Conscious Urban Design Idea Competition</h3><p>UNOPS, RAJUK, MoHPW, with support from BMZ. Concept: “The Receding Membrane”.</p></div>
-<div class="card award" tabindex="0" data-a="quiz"><img class="th" src="quiz-1.jpg" alt="" onerror="this.remove()"><span class="pill">Winner · Nov 8, 2024</span><h3>Inter-University Quiz on Spatial Planning Framework for Bangladesh</h3><p>University level. Bangladesh Institute of Planners.</p></div>
-<div class="card award" tabindex="0" data-a="photo"><img class="th" src="photo-contest-1.jpg" alt="" onerror="this.remove()"><span class="pill">First Prize · Nov 20, 2025</span><h3>World Town Planning Day Photography Contest</h3><p>Theme: Anticipatory Planning for Disaster Risk Reduction, CUET.</p></div>
-<div class="card award" tabindex="0" data-a="mention"><img class="th" src="mention-1.jpg" alt="" onerror="this.remove()"><span class="pill">Honorable Mention · Jun 25, 2026</span><h3>Revealing the Unseen: Season VII</h3><p>Single category, CUET Photographic Society.</p></div>
+<div class="card award" tabindex="0" data-a="unops"><div class="thw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><img src="unops-1.jpg" alt="" onerror="this.remove()"></div><span class="pill2">First Prize</span><h3>Carbon Conscious Urban Design Idea Competition</h3><p>UNOPS, RAJUK, MoHPW, with support from BMZ. Concept: “The Receding Membrane”.</p></div>
+<div class="card award" tabindex="0" data-a="quiz"><div class="thw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><img src="quiz-1.jpg" alt="" onerror="this.remove()"></div><span class="pill2">Winner · Nov 8, 2024</span><h3>Inter-University Quiz on Spatial Planning Framework for Bangladesh</h3><p>University level. Bangladesh Institute of Planners.</p></div>
+<div class="card award" tabindex="0" data-a="photo"><div class="thw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><img src="photo-contest-1.jpg" alt="" onerror="this.remove()"></div><span class="pill2">First Prize · Nov 20, 2025</span><h3>World Town Planning Day Photography Contest</h3><p>Theme: Anticipatory Planning for Disaster Risk Reduction, CUET.</p></div>
+<div class="card award" tabindex="0" data-a="mention"><div class="thw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><img src="mention-1.jpg" alt="" onerror="this.remove()"></div><span class="pill2">Honorable Mention · Jun 25, 2026</span><h3>Revealing the Unseen: Season VII</h3><p>Single category, CUET Photographic Society.</p></div>
 </div><button class="rb" id="rp" aria-label="Previous award">‹</button><button class="rb" id="rn" aria-label="Next award">›</button></div>
-<h4 id="fieldexp">Professional & Field Experience</h4>
+<h4 class="gh" id="fieldexp">Professional &amp; Field Experience</h4>
 <div class="card">
 <div class="item"><h3>Industrial Attachment, Dhaka North City Corporation (DNCC)</h3><p>Team-based study of ward-wise community facilities (health, community, religious, parks and playgrounds). Compared provision against Private Residential Land Development Rules (PRLDR) standards and prepared a comparative analytical report.</p></div>
-<div class="item"><h3>Field Visit, Cox’s Bazar Development Authority & Khurushkul Special Ashrayan Project</h3><p>Observed on-site urban management works, from solid waste management to other services, and visited the world’s largest climate-migrant rehabilitation initiative.</p></div>
+<div class="item"><h3>Field Visit, Cox’s Bazar Development Authority &amp; Khurushkul Special Ashrayan Project</h3><p>Observed on-site urban management works, from solid waste management to other services, and visited the world’s largest climate-migrant rehabilitation initiative.</p></div>
 </div>
-<h4 id="leadership">Leadership</h4>
-<div class="card"><ul><li>President, CUET Photographic Society (Executive Committee 2026–27)</li><li>Vice-President, Planning Club, CUET (Executive Committee 2026–27)</li><li>Organizing Committee Member, TEDxCUET (2025)</li></ul></div>
+<h4 class="gh" id="leadership">Leadership</h4>
+<div class="lead-g">
+<div class="card hov"><small>2026–27</small><b>President</b><span>CUET Photographic Society (Executive Committee)</span></div>
+<div class="card hov"><small>2026–27</small><b>Vice-President</b><span>Planning Club, CUET (Executive Committee)</span></div>
+<div class="card hov"><small>2025</small><b>Organizing Committee Member</b><span>TEDxCUET</span></div>
+</div>
 </section>
 
-<section id="outreach"><h2>Outreach & Media</h2>
-<div class="card" id="youtube"><span class="pill">YouTube · GIS & Remote Sensing Tutorials</span>
+<section id="outreach">
+<div class="sh"><span class="kick">Teaching &amp; media</span><h2>Outreach &amp; Media</h2></div>
+<div class="out">
+<div class="card" id="youtube"><span class="pill2">YouTube · GIS &amp; Remote Sensing Tutorials</span>
 <h3>For the love of Spatial Analysis</h3>
-
 <p>I make step-by-step video tutorials on ArcGIS Pro, ArcMap and ERDAS Imagine, from image classification and network analysis to ModelBuilder.</p>
-<div class="skills" style="margin-top:12px"><span>ArcGIS Pro</span><span>ArcMap</span><span>ERDAS Imagine</span><span>Image classification</span><span>Network analysis</span><span>ModelBuilder</span></div>
-<h4 style="margin:20px 0 0">Latest tutorials</h4><div class="video"><iframe src="https://www.youtube.com/embed/videoseries?list=UUZbsoRs9lR67wSxeykUe84Q" title="GIS & Remote Sensing tutorials by Shafiq Mahmud" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-<a class="btn p" style="margin-top:16px" href="https://www.youtube.com/@holudhimukalorab" target="_blank" rel="noopener">Watch all tutorials on YouTube ↗</a></div>
-<div class="card" id="photo-work" style="margin-top:16px"><h3>Photography, videography and drone work</h3><p>Photography, videography and drone-based aerial work for YPSA, RIMES and Save the Children in Bangladesh, including landslide documentation and a flood-response documentary.</p></div>
+<div class="tags" style="margin-top:12px"><span>ArcGIS Pro</span><span>ArcMap</span><span>ERDAS Imagine</span><span>Image classification</span><span>Network analysis</span><span>ModelBuilder</span></div>
+<div class="video"><iframe src="https://www.youtube.com/embed/videoseries?list=UUZbsoRs9lR67wSxeykUe84Q" title="GIS & Remote Sensing tutorials by Shafiq Mahmud" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<a class="pbtn" style="margin-top:16px" href="https://www.youtube.com/@holudhimukalorab" target="_blank" rel="noopener">Watch all tutorials on YouTube ↗</a></div>
+<div class="card" id="photo-work"><figure class="ph"><img src="img/drone-border-road-3.jpg" width="1400" height="933" loading="lazy" alt="Aerial photo of rows of geobags protecting a hillside road cut"><figcaption>Drone photo: geobag slope protection on the Border Road, September 2024.</figcaption></figure><h3>Photography, videography and drone work</h3><p>Photography, videography and drone-based aerial work for YPSA, RIMES and Save the Children in Bangladesh, including landslide documentation and a flood-response documentary.</p></div>
+</div>
 </section>
 
-<section id="contact"><h2>Contact</h2>
-<p>Open to graduate research opportunities and collaboration.</p>
-<a class="btn p" href="mailto:shafiqmahmud35@gmail.com">shafiqmahmud35@gmail.com</a><a class="btn" href="CV_Shafiq_Mahmud.pdf" download>Download CV</a><a class="btn" href="https://www.linkedin.com/in/mahmud-shafiq/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://scholar.google.com/citations?hl=en&amp;user=vE95BqUAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a><a class="btn" href="https://www.researchgate.net/profile/Shafiq-Mahmud" target="_blank" rel="noopener">ResearchGate ↗</a><a class="btn" href="https://www.youtube.com/@holudhimukalorab" target="_blank" rel="noopener">YouTube ↗</a>
+<section id="contact">
+<div class="card contact">
+<span class="chip"><i></i>Open to graduate research opportunities</span>
+<h2 style="margin-top:18px">Get in touch</h2>
+<p>Open to graduate research opportunities and collaboration in GeoAI, remote sensing and hazard risk.</p>
+<div class="hbtns"><a class="pbtn" href="mailto:shafiqmahmud35@gmail.com">shafiqmahmud35@gmail.com</a><a class="gbtn" href="CV_Shafiq_Mahmud.pdf" download>Download CV</a></div>
+<div class="hbtns" style="margin-top:14px"><a class="ib" href="https://scholar.google.com/citations?hl=en&amp;user=vE95BqUAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg></a><a class="ib" href="https://www.researchgate.net/profile/Shafiq-Mahmud" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><span style="font:700 12px Inter,sans-serif">R<sup style="font-size:8px">G</sup></span></a><a class="ib" href="https://www.linkedin.com/in/mahmud-shafiq/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span style="font:700 14px Inter,sans-serif">in</span></a><a class="ib" href="https://www.youtube.com/@holudhimukalorab" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a></div>
+</div>
 </section>
 </main>
 <footer>© 2026 Shafiq Mahmud. All rights reserved.</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="mx" id="mx" aria-label="Close">×</button><div id="mc"></div></div></div>
+<div class="toast" id="toast">Citation copied</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script>
 (function(){
-var D={
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RED=matchMedia('(prefers-reduced-motion: reduce)').matches,RAD=Math.PI/180;
+var HAS_D3=!!(window.d3&&window.topojson);
+var W110='https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',W50='https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json';
+function dark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+function seen(el,cb,opt){if(!('IntersectionObserver' in window)){cb(true);return}new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting)})},opt).observe(el)}
+function fit(cv){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {w:r.width,h:r.height,ctx:c}}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var perm=new Uint8Array(512);(function(){var p=[],r=rng(1337),i;for(i=0;i<256;i++)p[i]=i;for(i=255;i>0;i--){var j=Math.floor(r()*(i+1)),t=p[i];p[i]=p[j];p[j]=t}for(i=0;i<512;i++)perm[i]=p[i&255]})();
+function vn(x,y,z){var X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),fx=x-X,fy=y-Y,fz=z-Z,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),w=fz*fz*(3-2*fz);
+function h(i,j,k){return perm[(perm[(perm[(X+i)&255]+Y+j)&255]+Z+k)&255]/255}function l(a,b,t){return a+(b-a)*t}
+return l(l(l(h(0,0,0),h(1,0,0),u),l(h(0,1,0),h(1,1,0),u),v),l(l(h(0,0,1),h(1,0,1),u),l(h(0,1,1),h(1,1,1),u),v),w)}
+function fbm(x,y,z,o){var a=0,f=1,m=.5,n=0;for(var i=0;i<o;i++){a+=m*vn(x*f,y*f,z*f);n+=m;f*=2.03;m*=.5}return a/n}
+
+/* theme toggle */
+(function(){var b=$('#themeBtn'),ic=$('#themeIco');var MOON='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',SUN='M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z';
+function sync(){var d=dark();ic.setAttribute('d',d?SUN:MOON);b.setAttribute('aria-label',d?'Switch to light theme':'Switch to night theme')}sync();
+b.addEventListener('click',function(){var d=!dark();if(d)document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('sm-theme',d?'dark':'light')}catch(e){}sync();document.dispatchEvent(new Event('themechange'))})})();
+
+/* menu, progress, active nav */
+(function(){var mb=$('#menuBtn'),mp=$('#mpanel');mb.addEventListener('click',function(){var on=mp.classList.toggle('on');mb.setAttribute('aria-expanded',on)});$$('a',mp).forEach(function(a){a.addEventListener('click',function(){mp.classList.remove('on');mb.setAttribute('aria-expanded',false)})});
+var p=$('#prog');function on(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;p.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}addEventListener('scroll',on,{passive:true});on();
+var links=$$('.links>li>a'),map={about:'about',interests:'about',education:'about',selected:'selected',studymap:'selected',research:'selected',projects:'projects',skills:'skills',beyond:'beyond',outreach:'outreach'};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=map[e.target.id];links.forEach(function(a){a.classList.toggle('act',!!k&&a.getAttribute('href')==='#'+k)})}})},{rootMargin:'-45% 0px -50% 0px'});$$('main section[id],header.hero').forEach(function(s){io.observe(s)})}})();
+
+/* tool marquee */
+(function(){var T=['ArcGIS Pro','QGIS','Google Earth Engine','ERDAS Imagine','ArcMap','Python','R','JavaScript','Machine learning','Susceptibility modeling','Uncertainty-aware methods','AutoCAD','SketchUp','Photoshop','Lightroom','Premiere Pro','DaVinci Resolve','Canva'],h='';T.concat(T).forEach(function(x){h+='<span>'+x+'</span>'});$('#marq').innerHTML=h})();
+
+/* hero contours */
+(function(){var cv=$('#topo'),hero=$('.hero');if(!cv)return;var ctx,W,H,cs=16,cols,rows,F,vis=true,mx=-999,my=-999,fr=0;
+var T=[[],[[3,2]],[[2,1]],[[3,1]],[[0,1]],[[0,1],[3,2]],[[0,2]],[[0,3]],[[0,3]],[[0,2]],[[0,3],[1,2]],[[0,1]],[[3,1]],[[1,2]],[[3,2]],[]];
+function size(){var f=fit(cv);ctx=f.ctx;W=f.w;H=f.h;cs=W<600?14:16;cols=Math.ceil(W/cs)+1;rows=Math.ceil(H/cs)+1;F=new Float32Array(cols*rows)}
+size();addEventListener('resize',size);
+function draw(t){var z=t*.00003,i,j,a,b,c,d,x0,y0,L,dk=dark();for(j=0;j<rows;j++)for(i=0;i<cols;i++)F[j*cols+i]=fbm(i*cs/300,j*cs/300,z,3);
+ctx.clearRect(0,0,W,H);
+function pt(e){if(e===0)return[x0+cs*(L-a)/(b-a),y0];if(e===1)return[x0+cs,y0+cs*(L-b)/(c-b)];if(e===2)return[x0+cs*(L-d)/(c-d),y0+cs];return[x0,y0+cs*(L-a)/(d-a)]}
+var li=0;for(L=.28;L<.76;L+=.04,li++){ctx.beginPath();
+for(j=0;j<rows-1;j++)for(i=0;i<cols-1;i++){a=F[j*cols+i];b=F[j*cols+i+1];c=F[(j+1)*cols+i+1];d=F[(j+1)*cols+i];var k=(a>L?8:0)|(b>L?4:0)|(c>L?2:0)|(d>L?1:0);if(k===0||k===15)continue;
+x0=i*cs;y0=j*cs;var sg=T[k];for(var s=0;s<sg.length;s++){var p=pt(sg[s][0]),q=pt(sg[s][1]);ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])}}
+var ix=li%5===0;ctx.strokeStyle=dk?(ix?'rgba(62,230,196,.26)':'rgba(120,170,230,.11)'):(ix?'rgba(15,118,110,.20)':'rgba(15,23,42,.07)');ctx.lineWidth=ix?1.2:1;ctx.stroke()}
+if(mx>-999){ctx.globalCompositeOperation='source-atop';var g=ctx.createRadialGradient(mx,my,0,mx,my,170),cc=dk?'62,230,196':'15,118,110';g.addColorStop(0,'rgba('+cc+',.9)');g.addColorStop(1,'rgba('+cc+',0)');ctx.fillStyle=g;ctx.fillRect(mx-170,my-170,340,340);ctx.globalCompositeOperation='source-over'}
+var fade=ctx.createLinearGradient(0,H*.55,0,H);fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(1,'rgba(0,0,0,1)');ctx.globalCompositeOperation='destination-out';ctx.fillStyle=fade;ctx.fillRect(0,H*.55,W,H*.45);ctx.globalCompositeOperation='source-over'}
+hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(RED)draw(0)});
+hero.addEventListener('pointerleave',function(){mx=my=-999;if(RED)draw(0)});
+document.addEventListener('themechange',function(){draw(performance.now())});
+seen(hero,function(v){vis=v});
+function loop(t){if(vis&&(fr++&1)===0)draw(t);requestAnimationFrame(loop)}
+if(RED)draw(0);else requestAnimationFrame(loop)})();
+
+/* globe */
+(function(){var cv=$('#globe');if(!cv)return;var ctx,W,H,R,cx,cy;
+function size(){var f=fit(cv);ctx=f.ctx;W=f.w;H=f.h;R=Math.min(W,H)*.38;cx=W/2;cy=H/2}size();addEventListener('resize',size);
+var pts=null,bd=null,proj=null,path=null,lon0=90,lat0=16,dx=0,dy=0,drag=false,px=0,py=0,vis=true,t0=performance.now();
+var sites=[[91.80,22.40],[91.15,22.85],[89.45,22.25],[90.41,23.79],[92.36,22.35],[91.98,21.44]];
+function scr(lon,lat,s){var L=(lon-lon0)*RAD,P=lat*RAD,c0=Math.cos(lat0*RAD),s0=Math.sin(lat0*RAD),x=Math.cos(P)*Math.cos(L),y=Math.cos(P)*Math.sin(L),z=Math.sin(P);return [cx+R*s*y,cy-R*s*(-x*s0+z*c0),x*c0+z*s0]}
+if(HAS_D3){proj=d3.geoOrthographic().clipAngle(90);fetch(W110).then(function(r){return r.json()}).then(function(w){
+var land=topojson.feature(w,w.objects.land);bd=topojson.feature(w,w.objects.countries).features.filter(function(f){return f.id==='050'})[0];
+var oc=document.createElement('canvas');oc.width=720;oc.height=360;var ox=oc.getContext('2d');var eq=d3.geoEquirectangular().scale(720/(2*Math.PI)).translate([360,180]);
+ox.fillStyle='#fff';ox.beginPath();d3.geoPath(eq,ox)(land);ox.fill();var im=ox.getImageData(0,0,720,360).data,st=1.25,out=[];
+for(var la=-58;la<=84;la+=st){var n=Math.max(1,Math.round(360*Math.cos(la*RAD)/st));for(var k=0;k<n;k++){var lo=-180+k*360/n,x=Math.floor((lo+180)*2),y=Math.floor((90-la)*2);if(im[(y*720+x)*4+3]>128)out.push([lo,la])}}
+pts=out;path=d3.geoPath(proj,ctx)}).catch(function(){})}
+var INC=98.2*RAD;function sat(u,Om){return [Om+Math.atan2(Math.cos(INC)*Math.sin(u),Math.cos(u))/RAD,Math.asin(Math.sin(INC)*Math.sin(u))/RAD]}
+function frame(t){var e=t-t0,dk=dark();if(!drag){lon0=90+(RED?0:55*Math.sin(e*.00008))+dx}lat0=Math.max(-50,Math.min(60,16+dy));
+var c=ctx;c.clearRect(0,0,W,H);
+var g=c.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.32);g.addColorStop(0,dk?'rgba(62,230,196,.22)':'rgba(37,99,235,.16)');g.addColorStop(1,'rgba(62,230,196,0)');c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*1.32,0,7);c.fill();
+var u=RED?1.9:e*.00035,Om=78-e*.0009,k,p,q,first,lo,la,ll;
+var ring=dk?'231,238,247':'15,23,42';
+c.lineWidth=1;c.setLineDash([3,5]);c.strokeStyle='rgba('+ring+',.16)';c.beginPath();for(k=0;k<=120;k++){p=scr.apply(null,sat(k/120*2*Math.PI,Om).concat([1.2]));k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.stroke();c.setLineDash([]);
+var g2=c.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R);g2.addColorStop(0,'#1c4470');g2.addColorStop(1,'#07111f');c.fillStyle=g2;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+c.strokeStyle='rgba(120,170,230,.12)';c.beginPath();
+for(lo=-180;lo<180;lo+=15){first=true;for(la=-90;la<=90;la+=3){p=scr(lo,la,1);if(p[2]>0){first?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1]);first=false}else first=true}}
+for(la=-75;la<=75;la+=15){first=true;for(lo=-180;lo<=180;lo+=3){p=scr(lo,la,1);if(p[2]>0){first?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1]);first=false}else first=true}}c.stroke();
+if(pts){var B=[[],[],[],[]];for(k=0;k<pts.length;k++){p=scr(pts[k][0],pts[k][1],1);if(p[2]>.03)B[Math.min(3,Math.floor(p[2]*4))].push(p)}
+for(var b=0;b<4;b++){c.fillStyle='rgba(160,205,245,'+(.24+b*.18)+')';var A=B[b];for(k=0;k<A.length;k++)c.fillRect(A[k][0]-.9,A[k][1]-.9,1.8,1.8)}}
+if(bd&&path){proj.scale(R).translate([cx,cy]).rotate([-lon0,-lat0]);c.beginPath();path(bd);c.fillStyle='rgba(62,230,196,.92)';c.shadowColor='#3ee6c4';c.shadowBlur=14;c.fill();c.shadowBlur=0}
+var ph=(e%2200)/2200;sites.forEach(function(s,i){var q2=scr(s[0],s[1],1);if(q2[2]<.1)return;var f=(ph+i*.17)%1;c.strokeStyle='rgba(255,255,255,'+(1-f)*.8+')';c.lineWidth=1;c.beginPath();c.arc(q2[0],q2[1],1.5+f*11,0,7);c.stroke()});
+c.lineCap='round';for(k=0;k<40;k++){var a1=sat(u-k*.02,Om),a2=sat(u-(k+1)*.02,Om);p=scr(a1[0],a1[1],1);q=scr(a2[0],a2[1],1);if(p[2]>0&&q[2]>0){var al=(1-k/40);c.strokeStyle='rgba(62,230,196,'+al*.2+')';c.lineWidth=8;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}}
+c.strokeStyle='rgba('+ring+',.35)';c.lineWidth=1;c.beginPath();first=true;for(k=0;k<=160;k++){ll=sat(k/160*2*Math.PI,Om);p=scr(ll[0],ll[1],1.2);if(p[2]>0||Math.hypot(p[0]-cx,p[1]-cy)>R){first?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1]);first=false}else first=true}c.stroke();
+var sl=sat(u,Om),sp=scr(sl[0],sl[1],1.2);if(sp[2]>0||Math.hypot(sp[0]-cx,sp[1]-cy)>R){c.save();c.translate(sp[0],sp[1]);c.fillStyle=dk?'#e7eef7':'#0f172a';c.fillRect(-3,-3,6,6);c.fillStyle='#2563eb';c.fillRect(-12,-1.5,7,3);c.fillRect(5,-1.5,7,3);c.restore()}}
+function loop(t){if(vis)frame(t);requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',function(e){if(!drag)return;lon0-=(e.clientX-px)*.4;dx-=(e.clientX-px)*.4;dy+=(e.clientY-py)*.3;px=e.clientX;py=e.clientY;if(RED)frame(performance.now())});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false;cv.style.cursor='grab'})});
+document.addEventListener('themechange',function(){if(RED)frame(performance.now())});
+seen(cv,function(v){vis=v});requestAnimationFrame(loop)})();
+
+/* count up */
+(function(){$$('[data-to]').forEach(function(el){var to=+el.dataset.to,d=false;seen(el,function(v){if(!v||d)return;d=true;var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)})})})();
+
+/* reveal */
+(function(){var s=$$('main>section');if(RED||!('IntersectionObserver' in window)){return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});s.forEach(function(x){x.classList.add('rv');io.observe(x)})})();
+
+/* study map */
+(function(){var svg=$('#bdmap'),list=$('#site-list'),det=$('#site-det');if(!svg)return;
+var TY={drought:'Drought',landslide:'Landslide',flood:'Flood & coast',storm:'Storm',urban:'Urban',field:'Field',home:'Home base'};
+var S=[{id:'nat',n:'Bangladesh (nationwide)',t:'drought',ll:null,it:[['Undergraduate thesis · ongoing','Machine learning-based agricultural drought risk assessment in Bangladesh','#thesis'],['Conference paper · RUET 2025','National-scale drought mapping using satellite-derived biophysical indices','#conference']]},
+{id:'ctg',n:'Chattogram',t:'landslide',ll:[91.80,22.40],lab:'Chattogram',dx:-10,an:'end',it:[['Manuscript under review','Uncertainty-aware Bayesian machine learning for landslide susceptibility mapping in the Chattogram metropolitan hill system','#review'],['Project · URP 436','Air quality assessment, Chattogram City Corporation','#projects']]},
+{id:'raj',n:'Rajasthali–Saichal, Border Road',t:'landslide',ll:[92.36,22.35],lab:'Border Road',dx:10,an:'start',it:[['Technical report','Fragile slopes, damaged roads: clustered landslides along the Rajasthali–Saichal segment of the Border Road','#report']]},
+{id:'noa',n:'Greater Noakhali',t:'flood',ll:[91.15,22.85],lab:'Noakhali',dx:-10,an:'end',it:[['Preprint · EarthArXiv 2026','Enhancing the generalization of flood susceptibility models: a leakage-aware ensemble framework for deltaic landscapes','#preprint'],['Project · URP 366','Flood susceptibility mapping with an artificial neural network','#projects'],['Ongoing','Coastal land dynamics of Noakhali (2000–2020): multi-sensor remote sensing analysis','#thesis']]},
+{id:'sw',n:'Southwestern coast',t:'storm',ll:[89.45,22.25],lab:'SW coast',dx:10,an:'start',it:[['Ongoing','Uncertainty-informed bivariate decision zones for storm-impact susceptibility in the cyclone-exposed southwestern coast','#thesis']]},
+{id:'dhk',n:'Dhaka',t:'urban',ll:[90.41,23.79],lab:'Dhaka',dx:10,an:'start',it:[['Project · URP 364','Nighttime light and urban vulnerability, Dhaka','#projects'],['Industrial attachment','Ward-wise community facilities study, Dhaka North City Corporation','#fieldexp']]},
+{id:'cox',n:"Cox's Bazar",t:'field',ll:[91.98,21.44],lab:"Cox's Bazar",dx:10,an:'start',it:[['Field visit','Cox’s Bazar Development Authority & Khurushkul Special Ashrayan Project','#fieldexp']]},
+{id:'cuet',n:'CUET, Chattogram',t:'home',ll:[91.97,22.46],lab:'CUET',dx:8,dy:-9,an:'start',it:[['Home base','Bachelor of Urban and Regional Planning, Chittagong University of Engineering and Technology','#education']]}];
+var sel='nat';
+S.forEach(function(s){var b=document.createElement('button');b.className='t-'+s.t;b.dataset.id=s.id;b.innerHTML='<i></i>'+s.n;b.addEventListener('click',function(){pick(s.id)});list.appendChild(b)});
+function pick(id){sel=id;var s=S.filter(function(x){return x.id===id})[0];$$('button',list).forEach(function(b){b.classList.toggle('sel',b.dataset.id===id)});$$('.pin',svg).forEach(function(p){p.classList.toggle('sel',p.dataset.id===id)});svg.classList.toggle('nat',id==='nat');
+var h='<div class="t-'+s.t+'"><span class="bdg">'+TY[s.t]+'</span><h3>'+s.n+'</h3><div class="ll">'+(s.ll?s.ll[1].toFixed(2)+'°N · '+s.ll[0].toFixed(2)+'°E (approx.)':'Entire country')+'</div>';
+s.it.forEach(function(it){h+='<div class="it"><small>'+it[0]+'</small><p>'+it[1]+'</p><a class="lnk" href="'+it[2]+'">Go to entry →</a></div>'});det.innerHTML=h+'</div>'}
+pick('nat');
+if(!HAS_D3){$('#mapbox').classList.add('nomap');return}
+var loaded=false;seen(svg,function(v){if(!v||loaded)return;loaded=true;fetch(W50).then(function(r){return r.json()}).then(draw).catch(function(){$('#mapbox').classList.add('nomap')})},{rootMargin:'400px'});
+function draw(w){var cs=topojson.feature(w,w.objects.countries).features,bd=cs.filter(function(f){return f.id==='050'})[0],nb=cs.filter(function(f){return ['356','104','524','064','156'].indexOf(f.id)>=0});
+var Wd=520,Hd=600,pr=d3.geoMercator().fitExtent([[56,30],[Wd-40,Hd-56]],bd),pa=d3.geoPath(pr),h='';
+h+='<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#d4a017" stroke-width="2.2" opacity=".55"/></pattern><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>';
+h+='<rect class="m-sea" width="'+Wd+'" height="'+Hd+'"/>';
+h+='<path class="m-grat" d="'+pa(d3.geoGraticule().step([1,1]).extent([[84,17],[97,30]])())+'"/>';
+nb.forEach(function(f){h+='<path class="m-nb" d="'+pa(f)+'"/>'});
+var d=pa(bd);h+='<path class="m-glow" d="'+d+'" filter="url(#gl)"/><path class="m-bd" d="'+d+'"/><path id="bdh" d="'+d+'" fill="url(#hatch)"/>';
+function lbl(ll,t){var p=pr(ll);return '<text class="m-lbl" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle">'+t+'</text>'}
+h+=lbl([90.3,21.0],'BAY OF BENGAL')+lbl([88.25,23.0],'INDIA')+lbl([92.4,25.6],'INDIA')+lbl([92.75,21.0],'MYANMAR');
+for(var la=21;la<=26;la++){var y=pr([88,la])[1];h+='<text class="m-tk" x="6" y="'+(y+3)+'">'+la+'°N</text>'}
+for(var lo=88;lo<=92;lo++){var x=pr([lo,22])[0];h+='<text class="m-tk" x="'+x+'" y="'+(Hd-8)+'" text-anchor="middle">'+lo+'°E</text>'}
+var a=pr([89,21.1]),km=100/(111.32*Math.cos(21.1*RAD)),b=pr([89+km,21.1]),sw=b[0]-a[0];
+h+='<g transform="translate(70,'+(Hd-34)+')"><rect class="m-ink" width="'+sw/2+'" height="5"/><rect class="m-inks" x="'+sw/2+'" width="'+sw/2+'" height="5"/><text class="m-tk" y="-5">0</text><text class="m-tk" x="'+sw+'" y="-5" text-anchor="middle">100 km</text></g>';
+h+='<g transform="translate('+(Wd-38)+',46)"><path class="m-ink" d="M0 -20L7 6L0 1L-7 6Z"/><text class="m-ink" y="20" text-anchor="middle" style="font:600 11px var(--mono)">N</text></g>';
+S.forEach(function(s){if(!s.ll)return;var p=pr(s.ll);h+='<g class="pin t-'+s.t+'" data-id="'+s.id+'" transform="translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')" tabindex="0" role="button" aria-label="'+s.n+'"><circle class="pp" r="6"/><circle class="pc" r="5.5"/><text x="'+(s.dx||10)+'" y="'+((s.dy||0)+4)+'" text-anchor="'+(s.an||'start')+'">'+s.lab+'</text></g>'});
+svg.innerHTML=h;$$('.pin',svg).forEach(function(p){p.addEventListener('click',function(){pick(p.dataset.id)});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(p.dataset.id)}})});pick(sel)}})();
+
+/* copy citation */
+(function(){var toast=$('#toast');$$('.cp').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.pc'),t=[c.querySelector('.pa'),c.querySelector('.pt'),c.querySelector('.pv')].filter(Boolean).map(function(x){return x.textContent.trim()}).join(' ').replace(/\s+/g,' ');
+function ok(){toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},1600)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,ok);else ok()})})})();
+
+/* selected research: figure tabs + zoom */
+(function(){$$('.feat').forEach(function(f){var bs=$$('.ftabs button',f),fs=$$('figure',f);bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});fs.forEach(function(g){g.hidden=g.dataset.i!==b.dataset.i})})})});
+var m=$('#modal'),c=$('#mc'),box=$('.mbox');
+function zoom(im){c.textContent='';var i=document.createElement('img');i.src=im.currentSrc||im.src;i.alt=im.alt;c.appendChild(i);var p=document.createElement('p');p.textContent=im.closest('figure').querySelector('figcaption').textContent;c.appendChild(p);box.classList.add('big');m.classList.add('on')}
+$$('.feat figure img').forEach(function(im){im.addEventListener('click',function(){zoom(im)});im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom(im)}})});
+new MutationObserver(function(){if(!m.classList.contains('on'))box.classList.remove('big')}).observe(m,{attributes:true,attributeFilter:['class']})})();
+
+/* awards modal */
+(function(){var D={
 unops:{t:'First Prize — Carbon Conscious Urban Design Idea Competition',p:['Organized by UNOPS, RAJUK and the Ministry of Housing and Public Works (MoHPW), with support from BMZ.','My concept, “The Receding Membrane”, won first prize.'],i:['unops-1.jpg']},
 quiz:{t:'Winner — Inter-University Quiz on Spatial Planning Framework for Bangladesh',p:['Organized by the Bangladesh Institute of Planners (BIP) on World Town Planning Day, November 8, 2024. Winner at the university level.'],i:['quiz-1.jpg']},
 photo:{t:'First Prize — World Town Planning Day 2025 Photography Contest',p:['Organized by the Department of URP, CUET on November 20, 2025, on the theme “Anticipatory Planning for Disaster Risk Reduction”.'],i:['photo-contest-1.jpg']},
-mention:{t:'Honorable Mention — Revealing the Unseen: Season VII',p:['Honorable mention in the single category, organized by the CUET Photographic Society on June 25, 2026.'],i:['mention-1.jpg']}
-};
-var m=document.getElementById('modal'),c=document.getElementById('mc');
-function open(k){var d=D[k];if(!d)return;c.textContent='';
-var h=document.createElement('h3');h.textContent=d.t;c.appendChild(h);
-d.i.forEach(function(s){var im=document.createElement('img');im.src=s;im.alt=d.t;im.onerror=function(){im.remove()};c.appendChild(im)});
-d.p.forEach(function(x){var p=document.createElement('p');p.textContent=x;c.appendChild(p)});
-m.classList.add('on')}
+mention:{t:'Honorable Mention — Revealing the Unseen: Season VII',p:['Honorable mention in the single category, organized by the CUET Photographic Society on June 25, 2026.'],i:['mention-1.jpg']}};
+var m=$('#modal'),c=$('#mc');function open(k){var d=D[k];if(!d)return;c.textContent='';var h=document.createElement('h3');h.textContent=d.t;c.appendChild(h);
+d.i.forEach(function(s){var im=document.createElement('img');im.src=s;im.alt=d.t;im.onerror=function(){im.remove()};c.appendChild(im)});d.p.forEach(function(x){var p=document.createElement('p');p.textContent=x;c.appendChild(p)});m.classList.add('on')}
 function close(){m.classList.remove('on')}
-document.querySelectorAll('.award').forEach(function(e){
-e.addEventListener('click',function(){open(e.dataset.a)});
-e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open(e.dataset.a)}})});
-document.getElementById('mx').addEventListener('click',close);
-m.addEventListener('click',function(ev){if(ev.target===m)close()});
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close()});
-})();
-</script>
-<script>
-(function(){document.querySelectorAll('.links>li.has').forEach(function(li){var sub=li.querySelector('.sub');
-function pos(){var r=li.getBoundingClientRect(),w=sub.offsetWidth||210;sub.style.top=r.bottom+'px';sub.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'}
-li.addEventListener('mouseenter',pos);li.addEventListener('focusin',pos)})})();
-</script>
-<script>
-(function(){
-var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function watch(el,f){if(!('IntersectionObserver' in window)){f(true);return}new IntersectionObserver(function(e){f(e[0].isIntersecting)}).observe(el)}
-// reveal
-var secs=document.querySelectorAll('main>section');
-if(!red&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});secs.forEach(function(x){x.classList.add('rv');io.observe(x)})}
-// skills sphere
-var el=document.getElementById('sphere');
-if(el){var L=[['g1',['ArcGIS Pro','ArcMap','QGIS','ERDAS Imagine','Google Earth Engine','Remote sensing','GIS','Spatial analysis','Image classification','Network analysis','ModelBuilder']],['g2',['Python','R','JavaScript','Machine learning','Susceptibility modeling','Uncertainty-aware methods','GeoAI','ANN','Bayesian ML','Ensemble modeling']],['g3',['AutoCAD','SketchUp','Photoshop','Lightroom','Premiere Pro','DaVinci Resolve','Canva','Word','Excel','PowerPoint']]],P=[],k=0,more=true;
+$$('.award').forEach(function(e){e.addEventListener('click',function(){open(e.dataset.a)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open(e.dataset.a)}})});
+$('#mx').addEventListener('click',close);m.addEventListener('click',function(ev){if(ev.target===m)close()});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close()})})();
+
+/* skills sphere */
+(function(){var el=$('#sphere');if(!el)return;var L=[['g1',['ArcGIS Pro','ArcMap','QGIS','ERDAS Imagine','Google Earth Engine','Remote sensing','GIS','Spatial analysis','Image classification','Network analysis','ModelBuilder']],['g2',['Python','R','JavaScript','Machine learning','Susceptibility modeling','Uncertainty-aware methods','GeoAI','ANN','Bayesian ML','Ensemble modeling']],['g3',['AutoCAD','SketchUp','Photoshop','Lightroom','Premiere Pro','DaVinci Resolve','Canva','Word','Excel','PowerPoint']]],P=[],k=0,more=true;
 while(more){more=false;L.forEach(function(g){if(g[1][k]){more=true;var s=document.createElement('span');s.className=g[0];s.textContent=g[1][k];el.appendChild(s);P.push(s)}});k++}
 var n=P.length,pts=P.map(function(s,i){var y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.399963;return{x:Math.cos(t)*r,y:y,z:Math.sin(t)*r}}),a=0,tilt=.3,drag=false,lx=0,ly=0,vis=true;
-function draw(){var w=el.clientWidth,h=el.clientHeight,Rx=Math.max(110,Math.min(w/2-100,900)),Ry=Math.min(h/2-45,185),ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
-pts.forEach(function(p,i){var x=p.x*ca+p.z*sa,z=-p.x*sa+p.z*ca,y=p.y*ct-z*st,z2=p.y*st+z*ct,d=(z2+1)/2,s=P[i];
-s.style.transform='translate(-50%,-50%) translate('+(x*Rx)+'px,'+(y*Ry)+'px) scale('+(.6+.5*d)+')';s.style.opacity=.25+.75*d;s.style.zIndex=Math.round(d*100)})}
-function tick(){if(vis){if(!drag&&!red)a+=.004;draw()}requestAnimationFrame(tick)}
+function draw(){var w=el.clientWidth,h=el.clientHeight,Rx=Math.max(100,Math.min(w/2-70,600)),Ry=Math.min(h/2-40,185),ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
+pts.forEach(function(p,i){var x=p.x*ca+p.z*sa,z=-p.x*sa+p.z*ca,y=p.y*ct-z*st,z2=p.y*st+z*ct,d=(z2+1)/2,s=P[i];s.style.transform='translate(-50%,-50%) translate('+(x*Rx)+'px,'+(y*Ry)+'px) scale('+(.6+.5*d)+')';s.style.opacity=.2+.8*d;s.style.zIndex=Math.round(d*100)})}
+function tick(){if(vis){if(!drag&&!RED)a+=.004;draw()}requestAnimationFrame(tick)}
 el.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'});
 el.addEventListener('pointermove',function(e){if(!drag)return;a+=(e.clientX-lx)*.006;tilt=Math.max(-.8,Math.min(.8,tilt+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
-['pointerup','pointercancel'].forEach(function(t){el.addEventListener(t,function(){drag=false;el.style.cursor='grab'})});
-watch(el,function(v){vis=v});draw();tick()}
-// awards ring
-var w=document.getElementById('ringwrap');
-if(w){var r=document.getElementById('ring'),md=document.getElementById('modal'),orig=[].slice.call(r.children).filter(function(x){return x.classList.contains('card')});
+['pointerup','pointercancel'].forEach(function(t){el.addEventListener(t,function(){drag=false;el.style.cursor='grab'})});seen(el,function(v){vis=v});draw();tick()})();
+
+/* awards ring */
+(function(){var w=$('#ringwrap');if(!w)return;var r=$('#ring'),md=$('#modal'),orig=[].slice.call(r.children).filter(function(x){return x.classList.contains('card')});
 orig.forEach(function(o){var c=o.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.addEventListener('click',function(){o.click()});r.appendChild(c)});
 var c=[].slice.call(r.children).filter(function(x){return x.classList.contains('card')}),n2=c.length,step=360/n2,R2=300,ang=0,paused=false,jump=false,vis2=true;
 function set(){r.style.transform='translateZ('+(-R2)+'px) rotateY('+ang+'deg)'}
 function layout(){R2=Math.max(Math.round(135/Math.tan(Math.PI/n2))+30,Math.min(Math.round(w.clientWidth*.36),620));c.forEach(function(x,i){x.style.transform='rotateY('+i*step+'deg) translateZ('+R2+'px)'});set()}
-w.classList.add('on');layout();window.addEventListener('resize',layout);
-function t2(){if(!paused&&!jump&&!red&&vis2&&!md.classList.contains('on')){ang-=.18;set()}requestAnimationFrame(t2)}
+w.classList.add('on');layout();addEventListener('resize',layout);
+function t2(){if(!paused&&!jump&&!RED&&vis2&&!md.classList.contains('on')){ang-=.18;set()}requestAnimationFrame(t2)}
 function go(d){jump=true;r.style.transition='transform .6s ease';ang-=d*step;set();setTimeout(function(){r.style.transition='';jump=false},650)}
-document.getElementById('rp').addEventListener('click',function(){go(-1)});document.getElementById('rn').addEventListener('click',function(){go(1)});
-w.addEventListener('mouseenter',function(){paused=true});w.addEventListener('mouseleave',function(){paused=false});
-w.addEventListener('focusin',function(){paused=true});w.addEventListener('focusout',function(){paused=false});
-watch(w,function(v){vis2=v});t2()}
+$('#rp').addEventListener('click',function(){go(-1)});$('#rn').addEventListener('click',function(){go(1)});
+w.addEventListener('mouseenter',function(){paused=true});w.addEventListener('mouseleave',function(){paused=false});w.addEventListener('focusin',function(){paused=true});w.addEventListener('focusout',function(){paused=false});
+seen(w,function(v){vis2=v});t2()})();
 })();
 </script>
 </body>
